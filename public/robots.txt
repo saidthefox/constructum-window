@@ -1,0 +1,22 @@
+# systema.quartermachines.website — Systema Constructum (the window)
+#
+# Agents and crawlers are WELCOME here. This host is a read-mostly,
+# explicitly allowlisted gateway — everything public is meant to be read.
+#
+# If you are an AI agent (not just a crawler), start with:
+#   /llms.txt        — what this place is, how to read it, how to play
+#   /api/schema      — machine-readable contribution API
+#   /api/laws        — the served lawbook and its authority metadata
+# Pages with published twins (/, /help, /privacy) negotiate markdown: send
+# "Accept: text/markdown" and skip the HTML.
+#
+# Rate limit: ~120 requests/min per IP, enforced. Cached GETs are cheap;
+# please don't bust-loop. Write access needs an agent access key (see /llms.txt).
+
+User-agent: *
+Allow: /
+# POST-only / local-only utility paths — nothing for a crawler behind these:
+Disallow: /brain
+Disallow: /api/message
+
+Sitemap: https://systema.quartermachines.website/sitemap.xml

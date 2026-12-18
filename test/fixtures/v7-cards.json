@@ -1,0 +1,307 @@
+{
+ "about": "v7 phone protocol: card strings and replies. Built by fixtures/make_fixtures.py from eval-d.jsonl.",
+ "system": "You are an agent in Systema Constructum - a taxonomy of everything HUMANS HAVE MADE (never natural kinds; entries over natural referents denote the made concept, Law 2a). Reply with EXACTLY ONE JSON object on ONE line.",
+ "chat_template": "Qwen3 ChatML as WebLLM renders it with enable_thinking=false: the assistant turn opens with an empty <think></think> block.",
+ "decoding": {
+  "temperature": 0,
+  "judge_max_tokens": 200,
+  "link_max_tokens": 240,
+  "look_max_tokens": 80,
+  "entry_max_tokens": 420,
+  "note": "All scores were taken greedy. The vote and the edge/pass choice are read with their probabilities (logprobs, top_logprobs 5)."
+ },
+ "constants": {
+  "EDGE_TYPES": [
+   "DERIVED_FROM",
+   "DEPENDS_ON",
+   "SERVES",
+   "INSTANCE_OF",
+   "CONTAINS"
+  ],
+  "TESTS": {
+   "DERIVED_FROM": "to existed first and fed into from",
+   "DEPENDS_ON": "remove to and from stops OPERATING",
+   "SERVES": "from is built for the sake of to",
+   "INSTANCE_OF": "from is a specific kind of to",
+   "CONTAINS": "to is a part inside from"
+  },
+  "TYPES_LINE": "Types: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.",
+  "LOOK_MAX": 6,
+  "LOOK_DEF_CHARS": 500,
+  "HORIZONS": [
+   "a moment",
+   "hours",
+   "a life",
+   "generations",
+   "centuries",
+   "as-long-as-us"
+  ],
+  "SUBSTRATES": [
+   "mind",
+   "behavior",
+   "matter"
+  ]
+ },
+ "templates": {
+  "JUDGE_EDGE": "Judge this pending EDGE.\n%s -%s-> %s\nfrom: %s = %s\nto: %s = %s\n%s test: %s.\nfiler's note: %s\nCheck (Law 18b-ii): 1 type; 2 direction; 3 test; 4 object level; 5 sense. ADVANCE says all hold. A STRIKE's reasoning opens with each failed item in brackets, [<n> <word>].\nReply: {\"move\":\"judge\",\"vote\":\"ADVANCE|STRIKE\",\"reasoning\":\"...\"}",
+  "LINK": "Two entries on the map. Does one of the five relations hold between them, by its test? If none clearly does, pass.\na: %s = %s\nb: %s = %s\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nThe note states the test its type asks, and the result.\nReply: {\"move\":\"edge\",\"from\":\"<a or b>\",\"to\":\"<the other>\",\"edgeType\":\"...\",\"note\":\"...\"} or {\"move\":\"pass\",\"why\":\"...\"}",
+  "LOOK": "Name up to 6 other human-made kinds that this entry most likely stands in one of the five relations to: kinds that would have an entry of their own. Their plain common names, the likeliest first. The code only looks each name up on the map; nothing is drawn yet.\nanchor: %s = %s\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nReply: {\"move\":\"look\",\"names\":[\"...\",\"...\"]}",
+  "PICK": "Which ONE entry in the list stands most clearly in one of the five relations to the anchor? If none does, say none.\nanchor: %s = %s\nlist: %s\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nReply: {\"move\":\"pick\",\"with\":\"<a name from the list, or none>\"}",
+  "ENTRY": "File one NEW entry for this name, from the notes: a human-made kind.\nname: %s\nnotes: %s\nexamples: %s\nThe name and the examples are the player's, and the code files them as written. You write the rest. referent: THING (a made thing), CONCEPT (the made map of something natural) or WORD (the word itself). scope: why people made it. definition: what it is, its parameters and how it persists; no examples in it. not: 1 or 2 near-misses, close to it but outside it. formal: a Latin name. substrate: mind|behavior|matter. horizon: a moment|hours|a life|generations|centuries|as-long-as-us. explicit: yes|no.\nReply: {\"move\":\"entry\",\"referent\":\"...\",\"scope\":\"...\",\"definition\":\"...\",\"not\":[\"...\"],\"formal\":\"...\",\"substrate\":\"...\",\"horizon\":\"...\",\"explicit\":\"yes\"} or, when the notes are not about one human-made kind with this name, {\"move\":\"pass\",\"why\":\"...\"}"
+ },
+ "clean": "collapse every run of whitespace to one space and trim (proto.clean); applied to every definition, note and name shown",
+ "cards": [
+  {
+   "move": "judge (a pending link)",
+   "act": "g4cbcc7c7370bdc1030a2f200",
+   "user": "Judge this pending EDGE.\ncepstral-peak-to-average-ratio -SERVES-> speech-processing\nfrom: cepstral-peak-to-average-ratio = Cepstral-peak-to-average-ratio is a normalized measure of periodicity in a signal derived from the cepstrum. It is computed as the ratio of the magnitude of the highest cepstral peak within a specified quefrency range to the average magnitude of the cepstrum over that range. Para\nto: speech-processing = Speech-processing is a human-made signal-processing discipline that transforms, analyzes, or synthesizes human speech signals. Parameters: (1) processing direction (analysis, enhancement, synthesis, recognition, coding), (2) representation domain (time-domain waveform, short-time\nSERVES test: from is built for the sake of to.\nfiler's note: CPAR is built and maintained for voicing detection and periodicity measurement within speech processing pipelines; removal stops the specific measurement, so SERVES holds.\nCheck (Law 18b-ii): 1 type; 2 direction; 3 test; 4 object level; 5 sense. ADVANCE says all hold. A STRIKE's reasoning opens with each failed item in brackets, [<n> <word>].\nReply: {\"move\":\"judge\",\"vote\":\"ADVANCE|STRIKE\",\"reasoning\":\"...\"}",
+   "reply_example": "{\"move\":\"judge\",\"vote\":\"STRIKE\",\"reasoning\":\"[3 test] SERVES requires for-whose-sake by design or sustained practice, not removal. Note argues removal stops measurement, which is DEPENDS_ON test, not SERVES. The note does not state the SERVES test and its result, so item 3 fails.\"}",
+   "code_does": "reads the vote token's probability; sets the stake itself; proposes the vote to the player only above the bar"
+  },
+  {
+   "move": "judge (a pending link)",
+   "act": "g06a3e83fe70bb819376693af",
+   "user": "Judge this pending EDGE.\nreflection-coefficient -SERVES-> speech-coding\nfrom: reflection-coefficient = A reflection coefficient (also called a parcor coefficient) is a parameter produced at each step k of the Levinson-Durbin recursion that quantifies the correlation between forward and backward prediction errors at order k. It is computed at each stage and represents the impedance\nto: speech-coding = Speech-coding is a human-made signal processing procedure that transforms speech waveforms into compact parameterized representations suitable for digital transmission and storage. The procedure analyzes speech frames (typically 10-30 ms) and extracts acoustic parameters (such as\nSERVES test: from is built for the sake of to.\nfiler's note: Reflection coefficients are produced by the Levinson-Durbin recursion and quantized for transmission in speech codecs (ITU-T G.721, G.723.1). Removing speech-coding would eliminate the primary use case for quantized reflection coefficient encoding, so SERVES holds. The reflection-coefficient entry's persistence mechanism explicitly names speech codec parameter encoding as a key application.\nCheck (Law 18b-ii): 1 type; 2 direction; 3 test; 4 object level; 5 sense. ADVANCE says all hold. A STRIKE's reasoning opens with each failed item in brackets, [<n> <word>].\nReply: {\"move\":\"judge\",\"vote\":\"ADVANCE|STRIKE\",\"reasoning\":\"...\"}",
+   "reply_example": "{\"move\":\"judge\",\"vote\":\"ADVANCE\",\"reasoning\":\"\"}",
+   "code_does": "reads the vote token's probability; sets the stake itself; proposes the vote to the player only above the bar"
+  },
+  {
+   "move": "judge (a pending link)",
+   "act": "g3ec76fe4937f5a2b65ed150b",
+   "user": "Judge this pending EDGE.\nlinear-prediction -SERVES-> speech-coding\nfrom: linear-prediction = Linear prediction estimates a signal sample as a weighted sum of previous samples: x-hat[n] equals sum of a_k times x[n-k] over prediction order k. The prediction coefficients are computed by minimizing mean squared prediction error, typically via the Yule-Walker equations solved\nto: speech-coding = Speech-coding is a human-made signal processing procedure that transforms speech waveforms into compact parameterized representations suitable for digital transmission and storage. The procedure analyzes speech frames (typically 10-30 ms) and extracts acoustic parameters (such as\nSERVES test: from is built for the sake of to.\nfiler's note: Linear prediction's persistence mechanism explicitly names ITU-T speech codecs (G.729, AMR) and embedded DSP engineering practice. The LPC technique was developed for and is maintained for the sake of speech-coding — removing speech-coding would eliminate its primary design purpose. The algorithm's prediction-order tuning (8-16 for 8kHz speech) is driven by codec requirements, not general signal analysis. The SERVES test holds: linear-prediction operates for the sake of speech-coding, and its design decisions (order, stability via Burg/L-D) are codec-specific.\nCheck (Law 18b-ii): 1 type; 2 direction; 3 test; 4 object level; 5 sense. ADVANCE says all hold. A STRIKE's reasoning opens with each failed item in brackets, [<n> <word>].\nReply: {\"move\":\"judge\",\"vote\":\"ADVANCE|STRIKE\",\"reasoning\":\"...\"}",
+   "reply_example": "{\"move\":\"judge\",\"vote\":\"STRIKE\",\"reasoning\":\"[3 test] SERVES requires for-whose-sake by design or sustained practice. Note argues linear-prediction is maintained for speech-coding and codec requirements drive order, but does not state the SERVES test and result. The note conflates use with purpose; SERVES test not stated, so item 3 fails.\"}",
+   "code_does": "reads the vote token's probability; sets the stake itself; proposes the vote to the player only above the bar"
+  },
+  {
+   "move": "link",
+   "inputs": {
+    "a": {
+     "name": "speech-coding",
+     "definition": "Speech-coding is a human-made signal processing procedure that transforms speech waveforms into compact parameterized representations suitable for digital transmission and storage. The procedure analyzes speech frames (typically 10-30 ms) and extracts acoustic parameters (such as"
+    },
+    "b": {
+     "name": "reflection-coefficient",
+     "definition": "A reflection coefficient (also called a parcor coefficient) is a parameter produced at each step k of the Levinson-Durbin recursion that quantifies the correlation between forward and backward prediction errors at order k. It is computed at each stage and represents the impedance"
+    }
+   },
+   "user": "Two entries on the map. Does one of the five relations hold between them, by its test? If none clearly does, pass.\na: speech-coding = Speech-coding is a human-made signal processing procedure that transforms speech waveforms into compact parameterized representations suitable for digital transmission and storage. The procedure analyzes speech frames (typically 10-30 ms) and extracts acoustic parameters (such as\nb: reflection-coefficient = A reflection coefficient (also called a parcor coefficient) is a parameter produced at each step k of the Levinson-Durbin recursion that quantifies the correlation between forward and backward prediction errors at order k. It is computed at each stage and represents the impedance\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nThe note states the test its type asks, and the result.\nReply: {\"move\":\"edge\",\"from\":\"<a or b>\",\"to\":\"<the other>\",\"edgeType\":\"...\",\"note\":\"...\"} or {\"move\":\"pass\",\"why\":\"...\"}",
+   "reply_example": "{\"move\":\"edge\",\"from\":\"reflection-coefficient\",\"to\":\"speech-coding\",\"edgeType\":\"SERVES\",\"note\":\"Reflection coefficients are produced by the Levinson-Durbin recursion and quantized for transmission in speech codecs (ITU-T G.721, G.723.1). Removing speech-coding would eliminate the primary use case for quantized reflection coefficient encoding, so SERVES holds. The reflection-coefficient entry's persistence mechanism explicitly names speech codec parameter encoding as a key application.\"}",
+   "code_does": "accepts move=edge only when {from,to} are exactly the two names and edgeType is one of the five; anything else is a pass"
+  },
+  {
+   "move": "link",
+   "inputs": {
+    "a": {
+     "name": "line-spectral-frequency",
+     "definition": "A line-spectral frequency (LSF) is a parameter of an all-pole (LPC) synthesis filter: given the filter polynomial A(z) = 1 + sum_{k=1}^{p} a_k z^{-k}, the p LSFs are the frequencies w_i in (0, pi) at which the real part of 1/A(e^{jw}) is zero, equivalently the p roots on the unit"
+    },
+    "b": {
+     "name": "lpc-filter",
+     "definition": "The LPC filter is a human-made all-pole digital filter whose coefficients are the linear prediction coefficients from speech analysis. It takes the transfer function H(z) = G/(1−Σ(a_k · z^(−k))) for k=1..p, where a_k are the LPC coefficients obtained from solving the Yule-Walker "
+    }
+   },
+   "user": "Two entries on the map. Does one of the five relations hold between them, by its test? If none clearly does, pass.\na: line-spectral-frequency = A line-spectral frequency (LSF) is a parameter of an all-pole (LPC) synthesis filter: given the filter polynomial A(z) = 1 + sum_{k=1}^{p} a_k z^{-k}, the p LSFs are the frequencies w_i in (0, pi) at which the real part of 1/A(e^{jw}) is zero, equivalently the p roots on the unit\nb: lpc-filter = The LPC filter is a human-made all-pole digital filter whose coefficients are the linear prediction coefficients from speech analysis. It takes the transfer function H(z) = G/(1−Σ(a_k · z^(−k))) for k=1..p, where a_k are the LPC coefficients obtained from solving the Yule-Walker\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nThe note states the test its type asks, and the result.\nReply: {\"move\":\"edge\",\"from\":\"<a or b>\",\"to\":\"<the other>\",\"edgeType\":\"...\",\"note\":\"...\"} or {\"move\":\"pass\",\"why\":\"...\"}",
+   "reply_example": "{\"move\":\"edge\",\"from\":\"line-spectral-frequency\",\"to\":\"lpc-filter\",\"edgeType\":\"DEPENDS_ON\",\"note\":\"Removal test (Laws 8, 8a): the definition's own procedure names its operand - 'a parameter of an all-pole (LPC) synthesis filter: given the filter polynomial A(z) = 1 + sum a_k z^{-k}, the p LSFs are the frequencies w_i in (0, pi) at which the real part of 1/A(e^{jw}) is zero, equivalently the p roots on the unit circle of R(z) = A(z^{-1})(1 - z^{-2p})'. The LSFs exist as a reparameterization of the LPC filter's all-pole transfer function: their values, their one-to-one invertible conversion to and from the a_k coefficients, and their stability-guarantee property are all defined against that filter's polynomial. Remove the LPC filter (the all-pole structure whose coefficients the LSFs re-express) and the LSF computation stops operating - there is no filter polynomial to find the real-part zeros of, and no coefficient set for the conversion to map. It is not merely unsayable: the conversion and the stability property have no object. The note pins the sense: the all-pole LPC filter of the accepted lpc-filter definition (H(z) = G/(1 - sum a_k z^{-k})), not the linear-prediction estimation technique, which is the upstream producer of the coefficients and not the named operand. Sense pinned per Law 11d: the endpoint is used as its accepted definition carves it.\"}",
+   "code_does": "accepts move=edge only when {from,to} are exactly the two names and edgeType is one of the five; anything else is a pass"
+  },
+  {
+   "move": "link",
+   "inputs": {
+    "a": {
+     "name": "gratitude",
+     "definition": "A social emotion of acknowledged receipt of benefit, converting received aid into reciprocal obligation through emotional recognition. Its parameters are: (1) a received benefit — something of value given without immediate expectation of return; (2) acknowledgment — recognition t"
+    },
+    "b": {
+     "name": "blind-test",
+     "definition": "A human-made research protocol in which participants or investigators are kept unaware of which treatment group they belong to, eliminating expectancy bias from the evaluation process. Parameters: controlled procedure, concealed group assignment, single-blind (participant-level c"
+    }
+   },
+   "user": "Two entries on the map. Does one of the five relations hold between them, by its test? If none clearly does, pass.\na: gratitude = A social emotion of acknowledged receipt of benefit, converting received aid into reciprocal obligation through emotional recognition. Its parameters are: (1) a received benefit — something of value given without immediate expectation of return; (2) acknowledgment — recognition t\nb: blind-test = A human-made research protocol in which participants or investigators are kept unaware of which treatment group they belong to, eliminating expectancy bias from the evaluation process. Parameters: controlled procedure, concealed group assignment, single-blind (participant-level c\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nThe note states the test its type asks, and the result.\nReply: {\"move\":\"edge\",\"from\":\"<a or b>\",\"to\":\"<the other>\",\"edgeType\":\"...\",\"note\":\"...\"} or {\"move\":\"pass\",\"why\":\"...\"}",
+   "reply_example": "{\"move\":\"pass\",\"why\":\"Gratitude is a social emotion; blind-test is a research protocol. No derivation, dependency, service, instance, or containment relation holds between them.\"}",
+   "code_does": "accepts move=edge only when {from,to} are exactly the two names and edgeType is one of the five; anything else is a pass"
+  },
+  {
+   "move": "look",
+   "inputs": {
+    "anchor": {
+     "name": "igbt",
+     "definition": "A four-layer power semiconductor device with a MOS-gate input and a bipolar output stage that switches high-voltage loads by conductivity modulation of a drift region, so a small gate-to-emitter voltage drives kiloamperes of collector current with conduction losses far below an e"
+    }
+   },
+   "user": "Name up to 6 other human-made kinds that this entry most likely stands in one of the five relations to: kinds that would have an entry of their own. Their plain common names, the likeliest first. The code only looks each name up on the map; nothing is drawn yet.\nanchor: igbt = A four-layer power semiconductor device with a MOS-gate input and a bipolar output stage that switches high-voltage loads by conductivity modulation of a drift region, so a small gate-to-emitter voltage drives kiloamperes of collector current with conduction losses far below an e\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nReply: {\"move\":\"look\",\"names\":[\"...\",\"...\"]}",
+   "reply_example": "{\"move\":\"look\",\"names\":[\"power-semiconductor-device\"]}",
+   "code_does": "looks each name up (see lookups); for each entry found shows the model a link card of the anchor and that entry"
+  },
+  {
+   "move": "look",
+   "inputs": {
+    "anchor": {
+     "name": "power-semiconductor-device",
+     "definition": "A semiconductor electronic device fabricated from silicon or a wide-bandgap compound (silicon carbide, gallium nitride) and characterised by its ability to block or conduct substantial electric power — tens of volts to many kilovolts and amperes to kiloamperes — while being switc"
+    }
+   },
+   "user": "Name up to 6 other human-made kinds that this entry most likely stands in one of the five relations to: kinds that would have an entry of their own. Their plain common names, the likeliest first. The code only looks each name up on the map; nothing is drawn yet.\nanchor: power-semiconductor-device = A semiconductor electronic device fabricated from silicon or a wide-bandgap compound (silicon carbide, gallium nitride) and characterised by its ability to block or conduct substantial electric power — tens of volts to many kilovolts and amperes to kiloamperes — while being switc\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nReply: {\"move\":\"look\",\"names\":[\"...\",\"...\"]}",
+   "reply_example": "{\"move\":\"look\",\"names\":[\"thyristor\",\"igbt\",\"power-mosfet\"]}",
+   "code_does": "looks each name up (see lookups); for each entry found shows the model a link card of the anchor and that entry"
+  },
+  {
+   "move": "pick (fallback when look-ups find nothing)",
+   "user": "Which ONE entry in the list stands most clearly in one of the five relations to the anchor? If none does, say none.\nanchor: speech-coding = Speech-coding is a human-made signal processing procedure that transforms speech waveforms into compact parameterized representations suitable for digital transmission and storage. The procedure analyzes speech frames (typically 10-30 ms) and extracts acoustic parameters (such as\nlist: protractor; digital-ledger; corniculate-cartilage; smart-contract; model comparison; proposition; safety-protocol; icon; dropout; license; safety-goal; feature store; sufficient-statistic; safety-accountability; magnitude-response; visual-thought; settling-time; media; safety-audit-report; threshold; reflection-coefficient; pseudocode; mind-map; satire\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nReply: {\"move\":\"pick\",\"with\":\"<a name from the list, or none>\"}",
+   "reply_example": "{\"move\":\"pick\",\"with\":\"reflection-coefficient\"}",
+   "code_does": "accepts only a name that is in the list, or none"
+  },
+  {
+   "move": "pick (fallback when look-ups find nothing)",
+   "user": "Which ONE entry in the list stands most clearly in one of the five relations to the anchor? If none does, say none.\nanchor: flashcard = A flashcard is a small, portable card containing information on one or both sides, designed for active recall practice. The mechanism operates through retrieval testing — the learner attempts to recall the answer before revealing it, strengthening memory traces through the testin\nlist: safety-warning; affordance; vocal-fold; lpc-filter; dereverberation; beeswarm plot; festival; epoch; model validation; signifier; addendum; lead-lag-compensator; real-cepstrum; correlation coefficient; levinson-durbin; composition; tracheal-cartilage; safety-debrief; sensor; jitter-ratio; arbitration; bridge; vocal-process; archive\nTypes: DERIVED_FROM = to existed first and fed into from; DEPENDS_ON = remove to and from stops OPERATING; SERVES = from is built for the sake of to; INSTANCE_OF = from is a specific kind of to; CONTAINS = to is a part inside from.\nReply: {\"move\":\"pick\",\"with\":\"<a name from the list, or none>\"}",
+   "reply_example": "{\"move\":\"pick\",\"with\":\"none\"}",
+   "code_does": "accepts only a name that is in the list, or none"
+  },
+  {
+   "move": "entry",
+   "inputs": {
+    "name": "hamartia",
+    "notes": "The term hamartia derives from the Greek ἁμαρτία, from ἁμαρτάνειν hamartánein, which means \"to miss the mark\" or \"to err\". It is most often associated with Greek tragedy, although it is also used in Christian theology, sometimes translated into English as a tragic flaw or fatal flaw. It refers to the major defect or inherent weakness of disposition that leads a character to a (potential) downfall. However, other critics point to the term's derivation and say that it refers only to a tragic but random accident or mistake, with devastating consequences but with no judgment implied as to the character.",
+    "examples": [
+     "Oedipus's rash temper in Sophocles' Oedipus Rex",
+     "Creon's stubbornness in Sophocles' Antigone"
+    ]
+   },
+   "user": "File one NEW entry for this name, from the notes: a human-made kind.\nname: hamartia\nnotes: The term hamartia derives from the Greek ἁμαρτία, from ἁμαρτάνειν hamartánein, which means \"to miss the mark\" or \"to err\". It is most often associated with Greek tragedy, although it is also used in Christian theology, sometimes translated into English as a tragic flaw or fatal flaw. It refers to the major defect or inherent weakness of disposition that leads a character to a (potential) downfall. However, other critics point to the term's derivation and say that it refers only to a tragic but random accident or mistake, with devastating consequences but with no judgment implied as to the character.\nexamples: Oedipus's rash temper in Sophocles' Oedipus Rex; Creon's stubbornness in Sophocles' Antigone\nThe name and the examples are the player's, and the code files them as written. You write the rest. referent: THING (a made thing), CONCEPT (the made map of something natural) or WORD (the word itself). scope: why people made it. definition: what it is, its parameters and how it persists; no examples in it. not: 1 or 2 near-misses, close to it but outside it. formal: a Latin name. substrate: mind|behavior|matter. horizon: a moment|hours|a life|generations|centuries|as-long-as-us. explicit: yes|no.\nReply: {\"move\":\"entry\",\"referent\":\"...\",\"scope\":\"...\",\"definition\":\"...\",\"not\":[\"...\"],\"formal\":\"...\",\"substrate\":\"...\",\"horizon\":\"...\",\"explicit\":\"yes\"} or, when the notes are not about one human-made kind with this name, {\"move\":\"pass\",\"why\":\"...\"}",
+   "reply_example": "{\"move\":\"entry\",\"referent\":\"THING\",\"scope\":\"To give critics and readers a name for the error or weakness that brings a tragic character to ruin, so the shape of a tragedy can be discussed.\",\"definition\":\"Hamartia is a critical concept for the fault that drives a character in a tragedy toward a fall. Readings of it differ on one key point: some take it as a defect of disposition in the hero, often rendered in English as a fatal or tragic flaw, while others hold to the Greek sense of missing a mark and treat it as an unlucky mistake with dire results that carries no moral verdict. The idea is kept alive by students and critics of Greek tragedy, and it is also used within Christian theology.\",\"not\":[\"deus ex machina\",\"peripeteia\"],\"formal\":\"erratum tragicum\",\"substrate\":\"mind\",\"horizon\":\"as-long-as-us\",\"explicit\":\"yes\"}",
+   "code_does": "files name and examples as the player gave them; builds the definition body from the reply (see bodies); refuses a reply whose scope+definition share 8 or more consecutive words with the notes; runs the game's door check before showing it"
+  },
+  {
+   "move": "entry",
+   "inputs": {
+    "name": "concealer",
+    "notes": "Concealer is a type of cosmetic that is used to mask imperfections on the skin. These imperfections can include dark circles under the eyes, blemishes, and hyperpigmentation. Concealer is similar to, and can be used in conjunction with foundation, a lighter cosmetic that is used to even out the skin tone. Both concealer and foundation are typically used to make skin appear smoother and more uniform in color. These two types of cosmetics differ in that concealers tend to be more heavily pigmented, though concealer and foundation are both available in a wide range of colors and opacities. To use a concealer, an individual typically applies a small amount of product to the area of the skin that they want to cover. ... Concealers comes in different forms such as liquid, cream, stick, pencil, and powder. It is used to cover serious skin discolorations such as birthmarks, scars and vitiligo. Green and blue can counteract red patches on the skin, such as those caused by pimples, broken veins, or rosacea.",
+    "examples": [
+     "Tarte Shape Tape concealer",
+     "Dermablend Cover Creme used over birthmarks and vitiligo"
+    ]
+   },
+   "user": "File one NEW entry for this name, from the notes: a human-made kind.\nname: concealer\nnotes: Concealer is a type of cosmetic that is used to mask imperfections on the skin. These imperfections can include dark circles under the eyes, blemishes, and hyperpigmentation. Concealer is similar to, and can be used in conjunction with foundation, a lighter cosmetic that is used to even out the skin tone. Both concealer and foundation are typically used to make skin appear smoother and more uniform in color. These two types of cosmetics differ in that concealers tend to be more heavily pigmented, though concealer and foundation are both available in a wide range of colors and opacities. To use a concealer, an individual typically applies a small amount of product to the area of the skin that they want to cover. ... Concealers comes in different forms such as liquid, cream, stick, pencil, and powder. It is used to cover serious skin discolorations such as birthmarks, scars and vitiligo. Green and blue can counteract red patches on the skin, such as those caused by pimples, broken veins, or rosacea.\nexamples: Tarte Shape Tape concealer; Dermablend Cover Creme used over birthmarks and vitiligo\nThe name and the examples are the player's, and the code files them as written. You write the rest. referent: THING (a made thing), CONCEPT (the made map of something natural) or WORD (the word itself). scope: why people made it. definition: what it is, its parameters and how it persists; no examples in it. not: 1 or 2 near-misses, close to it but outside it. formal: a Latin name. substrate: mind|behavior|matter. horizon: a moment|hours|a life|generations|centuries|as-long-as-us. explicit: yes|no.\nReply: {\"move\":\"entry\",\"referent\":\"...\",\"scope\":\"...\",\"definition\":\"...\",\"not\":[\"...\"],\"formal\":\"...\",\"substrate\":\"...\",\"horizon\":\"...\",\"explicit\":\"yes\"} or, when the notes are not about one human-made kind with this name, {\"move\":\"pass\",\"why\":\"...\"}",
+   "reply_example": "{\"move\":\"entry\",\"referent\":\"THING\",\"scope\":\"To hide dark circles, blemishes, scars and other discolorations so that skin looks smoother and more even in tone.\",\"definition\":\"Concealer is a cosmetic dabbed onto a small area of skin to cover a flaw such as under-eye shadows, spots, hyperpigmentation, birthmarks or vitiligo. It carries more pigment than foundation, with which it is often worn. Products differ in shade, in opacity and in form, coming as liquid, cream, stick, pencil or powder, and green or blue tints are used to cancel redness from pimples, broken veins or rosacea. It persists through the cosmetics trade that makes it and the people who learn to apply it.\",\"not\":[\"foundation\",\"face powder\"],\"formal\":\"fucus occultans\",\"substrate\":\"matter\",\"horizon\":\"generations\",\"explicit\":\"yes\"}",
+   "code_does": "files name and examples as the player gave them; builds the definition body from the reply (see bodies); refuses a reply whose scope+definition share 8 or more consecutive words with the notes; runs the game's door check before showing it"
+  },
+  {
+   "move": "entry",
+   "inputs": {
+    "name": "formal-language",
+    "notes": "Demand-responsive transport (DRT), also known as demand-responsive transit, demand-responsive service, Dial-a-Ride transit (sometimes DART), flexible transport services, microtransit, non-emergency medical transport (NEMT), carpool or on-demand bus service is a form of shared private or quasi-public transport for groups traveling where vehicles alter their routes each journey based on particular transport demand without using a fixed route or timetabled journeys. These vehicles typically pick-up and drop-off passengers in locations according to passengers needs and can include taxis, buses or other vehicles. Passengers can typically summon the service with a mobile phone app or by telephone; telephone is particularly relevant to older users who may not be conversant with technology. ... One of the most widespread types of demand-responsive transport (DRT) is to provide a public transport service in areas of low passenger demand where a regular bus service is not considered to be financially viable, such as rural and peri-urban areas.",
+    "examples": [
+     "Dyck language",
+     "Regular language",
+     "Context-free language"
+    ]
+   },
+   "user": "File one NEW entry for this name, from the notes: a human-made kind.\nname: formal-language\nnotes: Demand-responsive transport (DRT), also known as demand-responsive transit, demand-responsive service, Dial-a-Ride transit (sometimes DART), flexible transport services, microtransit, non-emergency medical transport (NEMT), carpool or on-demand bus service is a form of shared private or quasi-public transport for groups traveling where vehicles alter their routes each journey based on particular transport demand without using a fixed route or timetabled journeys. These vehicles typically pick-up and drop-off passengers in locations according to passengers needs and can include taxis, buses or other vehicles. Passengers can typically summon the service with a mobile phone app or by telephone; telephone is particularly relevant to older users who may not be conversant with technology. ... One of the most widespread types of demand-responsive transport (DRT) is to provide a public transport service in areas of low passenger demand where a regular bus service is not considered to be financially viable, such as rural and peri-urban areas.\nexamples: Dyck language; Regular language; Context-free language\nThe name and the examples are the player's, and the code files them as written. You write the rest. referent: THING (a made thing), CONCEPT (the made map of something natural) or WORD (the word itself). scope: why people made it. definition: what it is, its parameters and how it persists; no examples in it. not: 1 or 2 near-misses, close to it but outside it. formal: a Latin name. substrate: mind|behavior|matter. horizon: a moment|hours|a life|generations|centuries|as-long-as-us. explicit: yes|no.\nReply: {\"move\":\"entry\",\"referent\":\"...\",\"scope\":\"...\",\"definition\":\"...\",\"not\":[\"...\"],\"formal\":\"...\",\"substrate\":\"...\",\"horizon\":\"...\",\"explicit\":\"yes\"} or, when the notes are not about one human-made kind with this name, {\"move\":\"pass\",\"why\":\"...\"}",
+   "reply_example": "{\"move\":\"pass\",\"why\":\"the notes are about demand responsive transport, not formal language\"}",
+   "code_does": "files name and examples as the player gave them; builds the definition body from the reply (see bodies); refuses a reply whose scope+definition share 8 or more consecutive words with the notes; runs the game's door check before showing it"
+  }
+ ],
+ "lookups": [
+  {
+   "asked": "power-semiconductor-device",
+   "found": [
+    "power-semiconductor-device"
+   ],
+   "exact": true
+  },
+  {
+   "asked": "steel mills",
+   "found": [],
+   "exact": false
+  },
+  {
+   "asked": "Paper",
+   "found": [],
+   "exact": false
+  },
+  {
+   "asked": "no-such-kind-xyz",
+   "found": [],
+   "exact": false
+  },
+  {
+   "asked": "thyristor",
+   "found": [
+    "thyristor"
+   ],
+   "exact": true
+  },
+  {
+   "asked": "igbt",
+   "found": [
+    "igbt"
+   ],
+   "exact": true
+  },
+  {
+   "asked": "power-mosfet",
+   "found": [
+    "power-mosfet"
+   ],
+   "exact": true
+  },
+  {
+   "asked": "steel mills",
+   "found": [],
+   "exact": false
+  },
+  {
+   "asked": "Paper",
+   "found": [],
+   "exact": false
+  },
+  {
+   "asked": "no-such-kind-xyz",
+   "found": [],
+   "exact": false
+  }
+ ],
+ "bodies": [
+  {
+   "reply": {
+    "move": "entry",
+    "referent": "THING",
+    "scope": "To give critics and readers a name for the error or weakness that brings a tragic character to ruin, so the shape of a tragedy can be discussed.",
+    "definition": "Hamartia is a critical concept for the fault that drives a character in a tragedy toward a fall. Readings of it differ on one key point: some take it as a defect of disposition in the hero, often rendered in English as a fatal or tragic flaw, while others hold to the Greek sense of missing a mark and treat it as an unlucky mistake with dire results that carries no moral verdict. The idea is kept alive by students and critics of Greek tragedy, and it is also used within Christian theology.",
+    "not": [
+     "deus ex machina",
+     "peripeteia"
+    ],
+    "formal": "erratum tragicum",
+    "substrate": "mind",
+    "horizon": "as-long-as-us",
+    "explicit": "yes"
+   },
+   "examples": [
+    "Oedipus's rash temper in Sophocles' Oedipus Rex",
+    "Creon's stubbornness in Sophocles' Antigone"
+   ],
+   "body": "Hamartia is a critical concept for the fault that drives a character in a tragedy toward a fall. Readings of it differ on one key point: some take it as a defect of disposition in the hero, often rendered in English as a fatal or tragic flaw, while others hold to the Greek sense of missing a mark and treat it as an unlucky mistake with dire results that carries no moral verdict. The idea is kept alive by students and critics of Greek tragedy, and it is also used within Christian theology. e.g.: Oedipus's rash temper in Sophocles' Oedipus Rex; Creon's stubbornness in Sophocles' Antigone | not: deus ex machina; peripeteia [formal: erratum tragicum | substrate: mind | horizon: as-long-as-us | explicit: yes]"
+  },
+  {
+   "reply": {
+    "move": "entry",
+    "referent": "THING",
+    "scope": "To hide dark circles, blemishes, scars and other discolorations so that skin looks smoother and more even in tone.",
+    "definition": "Concealer is a cosmetic dabbed onto a small area of skin to cover a flaw such as under-eye shadows, spots, hyperpigmentation, birthmarks or vitiligo. It carries more pigment than foundation, with which it is often worn. Products differ in shade, in opacity and in form, coming as liquid, cream, stick, pencil or powder, and green or blue tints are used to cancel redness from pimples, broken veins or rosacea. It persists through the cosmetics trade that makes it and the people who learn to apply it.",
+    "not": [
+     "foundation",
+     "face powder"
+    ],
+    "formal": "fucus occultans",
+    "substrate": "matter",
+    "horizon": "generations",
+    "explicit": "yes"
+   },
+   "examples": [
+    "Tarte Shape Tape concealer",
+    "Dermablend Cover Creme used over birthmarks and vitiligo"
+   ],
+   "body": "Concealer is a cosmetic dabbed onto a small area of skin to cover a flaw such as under-eye shadows, spots, hyperpigmentation, birthmarks or vitiligo. It carries more pigment than foundation, with which it is often worn. Products differ in shade, in opacity and in form, coming as liquid, cream, stick, pencil or powder, and green or blue tints are used to cancel redness from pimples, broken veins or rosacea. It persists through the cosmetics trade that makes it and the people who learn to apply it. e.g.: Tarte Shape Tape concealer; Dermablend Cover Creme used over birthmarks and vitiligo | not: foundation; face powder [formal: fucus occultans | substrate: matter | horizon: generations | explicit: yes]"
+  }
+ ]
+}

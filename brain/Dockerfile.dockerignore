@@ -1,0 +1,13 @@
+# The brain image's own context filter (BuildKit reads <Dockerfile>.dockerignore before the root .dockerignore,
+# whose allow-list is the Window's and names nothing here). Exactly what brain/Dockerfile copies.
+**
+!brain/server.js
+!brain/contract.js
+!brain/frame.html
+!brain/frame.js
+!brain/engine-webllm.js
+!brain/engine-local.js
+!brain/models.json
+!brain/VENDOR.json
+!brain/vendor/
+!brain/vendor/**

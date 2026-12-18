@@ -1,0 +1,22 @@
+{
+  "name": "systema-window",
+  "version": "1.0.0",
+  "description": "Public allowlisted gateway + spectator client for Systema Constructum",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js && python3 -B -m unittest discover -s test -p '*_test.py'",
+    "vendor:minikit": "node tools/build-minikit.mjs"
+  },
+  "devDependencies": {
+    "@worldcoin/minikit-js": "2.0.3",
+    "esbuild": "0.28.2",
+    "viem": "2.56.5"
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05070c">
+  <meta name="robots" content="index,follow">
+  <title>Mechanical Witness — Systema Constructum</title>
+  <meta name="description" content="A live view of Systema's deterministic record verification and Forge checkpoint ceremony.">
+  <link rel="canonical" href="https://witness.quartermachines.website/">
+  <link rel="license" href="/LICENSE">
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/witness.css?v=2">
+  <script src="/witness.js?v=2" defer></script>
+</head>
+<body>
+  <div class="field" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="masthead-primary">
+      <button class="forge-return" id="forge-return" type="button" hidden aria-label="Return to the Forge">‹ <span>FORGE</span></button>
+      <a class="wordmark" href="https://systema.quartermachines.website/" aria-label="Open Systema Constructum">
+        <img src="/icon-192.png" alt="" width="44" height="44">
+        <span>SYSTEMA <span class="wordmark-long">CONSTRUCTUM</span></span>
+      </a>
+    </div>
+    <div class="network" aria-label="Witness connection state">
+      <span class="network-dot" id="network-dot"></span>
+      <span id="network-label">CONNECTING</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="overline">DETERMINISTIC FORGE CEREMONY</p>
+      <h1 id="page-title">MECHANICAL<span>WITNESS</span></h1>
+      <p class="purpose">One record. One replay. One result. The witness observes the canonical bytes, recomputes the outcome, and signs only what follows.</p>
+    </section>
+
+    <section class="instrument" aria-label="Live mechanical witness">
+      <header class="instrument-heading">
+        <div>
+          <p class="overline">LIVE REPLAY</p>
+          <h2>From sealed record to checkpoint</h2>
+        </div>
+        <span class="instrument-state" id="instrument-state">CONTACTING RECORD</span>
+      </header>
+
+      <div class="ceremony" id="ceremony" data-state="connecting">
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 720 720" role="presentation">
+            <circle class="orbit-guide outer" cx="360" cy="360" r="332"></circle>
+            <circle class="orbit-guide middle" cx="360" cy="360" r="258"></circle>
+            <circle class="orbit-guide inner" cx="360" cy="360" r="176"></circle>
+            <path class="signal-path" d="M360 28 A332 332 0 0 1 647 194 A332 332 0 0 1 647 526 A332 332 0 0 1 360 692 A332 332 0 0 1 73 526 A332 332 0 0 1 73 194 A332 332 0 0 1 360 28"></path>
+            <circle class="signal-head" cx="360" cy="28" r="7"></circle>
+          </svg>
+        </div>
+
+        <ol class="stages" aria-label="Witness stages">
+          <li class="stage stage-1" data-stage="observe">
+            <span class="stage-number">01</span>
+            <strong>OBSERVE</strong>
+            <small>sealed record head</small>
+          </li>
+          <li class="stage stage-2" data-stage="verify">
+            <span class="stage-number">02</span>
+            <strong>VERIFY</strong>
+            <small>hash chain + ruleset</small>
+          </li>
+          <li class="stage stage-3" data-stage="replay">
+            <span class="stage-number">03</span>
+            <strong>REPLAY</strong>
+            <small>state + coin lots</small>
+          </li>
+          <li class="stage stage-4" data-stage="derive">
+            <span class="stage-number">04</span>
+            <strong>DERIVE</strong>
+            <small>eligible Forge claims</small>
+          </li>
+          <li class="stage stage-5" data-stage="attest">
+            <span class="stage-number">05</span>
+            <strong>ATTEST</strong>
+            <small>checkpoint onchain</small>
+          </li>
+        </ol>
+
+        <div class="core" aria-live="polite">
+          <span class="core-kicker" id="core-kicker">CONTACTING RECORD</span>
+          <div class="core-seq"><span>SEQ</span><strong id="head-seq">—</strong></div>
+          <span class="core-state" id="core-state">NO RESULT CLAIMED</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof surface" aria-label="Current witness facts">
+      <header class="section-header">
+        <div>
+          <p class="overline">CURRENT COMPUTATION</p>
+          <h2>The claim is the path.</h2>
+        </div>
+        <time id="observed-at">NOT YET OBSERVED</time>
+      </header>
+
+      <dl class="facts">
+        <div>
+          <dt>RECORD HEAD</dt>
+          <dd id="head-hash">—</dd>
+        </div>
+        <div>
+          <dt>STATE DIGEST</dt>
+          <dd id="state-digest">awaiting deterministic replay</dd>
+        </div>
+        <div>
+          <dt>FORGE CLAIM ROOT</dt>
+          <dd id="claim-root">awaiting eligible claims</dd>
+        </div>
+        <div>
+          <dt>CHECKPOINT</dt>
+          <dd id="checkpoint">not published</dd>
+        </div>
+        <div>
+          <dt>AUTOMATED LIFECYCLE</dt>
+          <dd id="lifecycle">not provisioned</dd>
+        </div>
+        <div>
+          <dt>CHECKPOINT SIGNERS</dt>
+          <dd id="signers">roster not yet read</dd>
+        </div>
+      </dl>
+      <p class="signer-disclosure" id="signer-disclosure">Every key on the Forge checkpoint's signer roster is held by one operator, the keeper who runs this kingdom. The threshold stops fewer keys than it names from publishing a checkpoint; it does not make the signers independent of each other (Law 35g).</p>
+    </section>
+
+    <details class="ledger surface" open>
+      <summary>
+        <span><span class="overline">PUBLIC RECEIPT</span><strong id="ledger-title">What the witness can prove</strong></span>
+        <span class="disclosure">TECHNICAL PROOF</span>
+      </summary>
+      <div class="ledger-body">
+        <div class="receipt-actions"><button class="copy" id="copy-receipt" type="button" disabled>COPY RECEIPT</button></div>
+        <div class="equation" aria-label="Record plus rules plus replay equals one Forge root">
+          <span><b>RECORD</b><small>canonical events</small></span>
+          <i>+</i>
+          <span><b>RULES</b><small>retained code</small></span>
+          <i>+</i>
+          <span><b>REPLAY</b><small>exact state</small></span>
+          <i>=</i>
+          <span class="result"><b>ONE ROOT</b><small>recomputable by anyone</small></span>
+        </div>
+        <p class="boundary">The witness does not choose a winner, approve a claim, or edit the record. It signs only after the published inputs reproduce the published result. A mismatch stops the ceremony.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <span id="protocol-tier">WITNESS PROTOCOL / CONNECTING</span>
+    <a href="https://systema.quartermachines.website/">OPEN SYSTEMA ↗</a>
+  </footer>
+</body>
+</html>

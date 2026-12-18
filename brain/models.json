@@ -1,0 +1,1143 @@
+{
+  "schema": 1,
+  "about": "Model manifest of the isolated Systema brain origin. Every file the frame fetches is listed with its byte length and SHA-256; the frame refuses a file whose bytes differ. Digests were computed from the local MLC build and match the Hugging Face LFS object ids at the pinned revision. The three systema-v7 entries (the phone ladder) list the local source, with digests computed from the local MLC builds; a huggingface source is added to one only by tools/hf-source.mjs, after it has matched every listed length and digest against that repository at the pinned commit.",
+  "models": [
+    {
+      "id": "systema-v6-qwen3-0.6b",
+      "label": "Systema v6 · Qwen3 0.6B",
+      "protocol": "v6",
+      "engine": "webllm",
+      "base_model": "Qwen/Qwen3-0.6B",
+      "quantization": "q4f16_1",
+      "context_window": 2048,
+      "size_bytes": 353488108,
+      "required_features": [
+        "shader-f16"
+      ],
+      "model_lib": {
+        "path": "/vendor/model-libs/Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm",
+        "bytes": 6561594,
+        "sha256": "b277797fff1240baaba6782b7ba671834f861022b9283c93fcb4bb7c06d0373d"
+      },
+      "weights": {
+        "revision": "4d7a853b05445258b2ff09da5e21d1ec2e68d8d8",
+        "local_dir_name": "systema-v6-qwen3-0.6b-q4f16_1-MLC",
+        "default_source": "local",
+        "sources": {
+          "local": {
+            "base": "/weights/systema-v6-qwen3-0.6b/resolve/4d7a853b05445258b2ff09da5e21d1ec2e68d8d8/",
+            "hosts": []
+          },
+          "huggingface": {
+            "base": "https://huggingface.co/saidthefox/systema-v6-qwen3-0.6b-q4f16_1-MLC/resolve/4d7a853b05445258b2ff09da5e21d1ec2e68d8d8/",
+            "hosts": [
+              "https://huggingface.co",
+              "https://*.cdn.hf.co",
+              "https://cas-bridge.xethub.hf.co"
+            ]
+          }
+        },
+        "files": [
+          {
+            "name": "mlc-chat-config.json",
+            "bytes": 2185,
+            "sha256": "7598009a0234f514a1dadb84b8f3931c2e0fad3582dd05c2a1c3770d26e09a0c",
+            "cache": "webllm/config"
+          },
+          {
+            "name": "params_shard_0.bin",
+            "bytes": 77791232,
+            "sha256": "647af449534630e6845b04a4a8536c37e2f6958ffe897aeef39a3c049e7027e0",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_1.bin",
+            "bytes": 32740608,
+            "sha256": "dde38e6d4113b2c623988ddd0a255173c7f712019085eef1c039adbdeac449d2",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_2.bin",
+            "bytes": 31866624,
+            "sha256": "07c879146754feba8735849336cf511c5c19713d38c4d4d9418650f38ef2b703",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_3.bin",
+            "bytes": 33505024,
+            "sha256": "e9dde9d183c86f47d73985897dd16f856d02fdd59118c1e99c41fd7fcbc563e6",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_4.bin",
+            "bytes": 32000000,
+            "sha256": "624307cf35a736aec6f28b7c7055b2eed33078f11c3c99e7f461716868b18b7a",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_5.bin",
+            "bytes": 31866624,
+            "sha256": "8c681614353b08830efdb12256d59c1693d177543e7ea5c5fe8b0bb8bc2e10dc",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_6.bin",
+            "bytes": 33505024,
+            "sha256": "b83e9a526e1fd83a7bed7b558488570f6ac8f777f4773249d04b08b96e1e1a36",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_7.bin",
+            "bytes": 32000000,
+            "sha256": "fa99ed2d90488883e98035603d3f86ad199f1ebfec4c9cd70b3d9e9a26c8210b",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_8.bin",
+            "bytes": 30097152,
+            "sha256": "47fd3f0ee097fb3c0df3bb278ed8e862a124725ee8f86eaa5a8e1db855da28af",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tensor-cache.json",
+            "bytes": 129391,
+            "sha256": "fa134a6e5ef606ec52aae8d27547eb274b3b1f945546ecc6d7f346f0f931aec4",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer.json",
+            "bytes": 11422650,
+            "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "bytes": 694,
+            "sha256": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86",
+            "cache": null
+          }
+        ]
+      },
+      "generation": {
+        "enable_thinking": false,
+        "repetition_penalty": 1.1
+      }
+    },
+    {
+      "id": "systema-minion-0.6b-v4",
+      "label": "Systema minion 0.6B v4",
+      "protocol": "v4",
+      "engine": "webllm",
+      "base_model": "Qwen/Qwen3-0.6B",
+      "quantization": "q4f16_1",
+      "context_window": 2048,
+      "size_bytes": 353488109,
+      "required_features": [
+        "shader-f16"
+      ],
+      "model_lib": {
+        "path": "/vendor/model-libs/Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm",
+        "bytes": 6561594,
+        "sha256": "b277797fff1240baaba6782b7ba671834f861022b9283c93fcb4bb7c06d0373d"
+      },
+      "weights": {
+        "revision": "01ecab7044bf3e1e7ebd335e7cbabb5908930010",
+        "local_dir_name": "systema-minion-0.6b-q4f16_1-MLC",
+        "default_source": "local",
+        "sources": {
+          "local": {
+            "base": "/weights/systema-minion-0.6b-v4/resolve/01ecab7044bf3e1e7ebd335e7cbabb5908930010/",
+            "hosts": []
+          },
+          "huggingface": {
+            "base": "https://huggingface.co/saidthefox/systema-minion-0.6b-q4f16_1-MLC/resolve/01ecab7044bf3e1e7ebd335e7cbabb5908930010/",
+            "hosts": [
+              "https://huggingface.co",
+              "https://*.cdn.hf.co",
+              "https://cas-bridge.xethub.hf.co"
+            ]
+          }
+        },
+        "files": [
+          {
+            "name": "mlc-chat-config.json",
+            "bytes": 2186,
+            "sha256": "20410cabe0c9860055e024b05a0f44f9b91b0916d6b41fb93948343b182ecd68",
+            "cache": "webllm/config"
+          },
+          {
+            "name": "params_shard_0.bin",
+            "bytes": 77791232,
+            "sha256": "647af449534630e6845b04a4a8536c37e2f6958ffe897aeef39a3c049e7027e0",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_1.bin",
+            "bytes": 32740608,
+            "sha256": "672b2f97bfcc6cee0cb4a8a21c0ee410e136868f7e1b68fcc5add987988f1614",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_2.bin",
+            "bytes": 31866624,
+            "sha256": "f312df5754323f0d833a7516b96c5f8da773cbb642db7b71cd311524026ecfdf",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_3.bin",
+            "bytes": 33505024,
+            "sha256": "04d88c841309be731d2afe8049739c19c3b581973029337b29960f40cc870664",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_4.bin",
+            "bytes": 32000000,
+            "sha256": "28e7fb0eab5e513e9a83c875c5f6fd072100b9947f3cb49ec34a6db00211df55",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_5.bin",
+            "bytes": 31866624,
+            "sha256": "cdbcd7ede72436aa2058ee011ec3a53906b0867716da0e6df70fa2a1c83892b9",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_6.bin",
+            "bytes": 33505024,
+            "sha256": "6948d8e2bf73d3e210b983cde8e78cd685b0950606ed0fb798a897d7fe4e2494",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_7.bin",
+            "bytes": 32000000,
+            "sha256": "313c7e2968d2da8e38651432df29260253516c92910845e5ace4f79a2fad43e1",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_8.bin",
+            "bytes": 30097152,
+            "sha256": "8b81369346095f25ef583d25e9b1b27327c2d48c553f3f5e5ece0abbf78ee34d",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tensor-cache.json",
+            "bytes": 129391,
+            "sha256": "94b197dce1fe7f6025c724671505e228ddbb68dbcecb6db2646e5b8e1768bde3",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer.json",
+            "bytes": 11422650,
+            "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "bytes": 694,
+            "sha256": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86",
+            "cache": null
+          }
+        ]
+      },
+      "generation": {
+        "repetition_penalty": 1.1
+      }
+    },
+    {
+      "id": "systema-v7-qwen3-0.6b-e",
+      "label": "Systema v7 · Qwen3 0.6B",
+      "protocol": "v7",
+      "engine": "webllm",
+      "base_model": "Qwen/Qwen3-0.6B",
+      "quantization": "q4f16_1",
+      "context_window": 2048,
+      "size_bytes": 353488113,
+      "required_features": [
+        "shader-f16"
+      ],
+      "model_lib": {
+        "path": "/vendor/model-libs/Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm",
+        "bytes": 6561594,
+        "sha256": "b277797fff1240baaba6782b7ba671834f861022b9283c93fcb4bb7c06d0373d"
+      },
+      "weights": {
+        "revision": "e6e24179ab246be8e2f8bfd686bf21369989b5d8",
+        "local_dir_name": "systema-v7-qwen3-0.6b-e-q4f16_1-MLC",
+        "default_source": "local",
+        "sources": {
+          "local": {
+            "base": "/weights/systema-v7-qwen3-0.6b-e/resolve/e6e24179ab246be8e2f8bfd686bf21369989b5d8/",
+            "hosts": []
+          },
+          "huggingface": {
+            "base": "https://huggingface.co/saidthefox/systema-v7-qwen3-0.6b-e-q4f16_1-MLC/resolve/8c16282714888d24d9ec931ac6cb27d7b1a3ebea/",
+            "hosts": [
+              "https://huggingface.co",
+              "https://*.cdn.hf.co",
+              "https://cas-bridge.xethub.hf.co"
+            ]
+          }
+        },
+        "files": [
+          {
+            "name": "mlc-chat-config.json",
+            "bytes": 2190,
+            "sha256": "4e7ebc1aeaea216ea2338638a48a8f4ecb2fbcc93b4da573547323b80d36165d",
+            "cache": "webllm/config"
+          },
+          {
+            "name": "tensor-cache.json",
+            "bytes": 129391,
+            "sha256": "7088b7849eeb5ec4ea802f17cd3c92b33249700d2bf1571bc0368c54d01406c1",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_0.bin",
+            "bytes": 77791232,
+            "sha256": "647af449534630e6845b04a4a8536c37e2f6958ffe897aeef39a3c049e7027e0",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_1.bin",
+            "bytes": 32740608,
+            "sha256": "bb9f499ae82d55630574f209387d9965ce3e181187fd392bc0d4aeba4a437eca",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_2.bin",
+            "bytes": 31866624,
+            "sha256": "51fa84972e0441e2d591612c484b5a163eb4f2872792ba433f891f542a133cf7",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_3.bin",
+            "bytes": 33505024,
+            "sha256": "df36e0029fb984d55da8f8072c55eb9b3bf4ff4e67550f3199ecbbfb1fd8f0ad",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_4.bin",
+            "bytes": 32000000,
+            "sha256": "7b22fd8adc93cea45d7e2c893e87ea70656f75a1521f488d67232b096981066f",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_5.bin",
+            "bytes": 31866624,
+            "sha256": "333046ebfb5b5d028df16746aec2d087c4266ef3eac628c8ee4048e03b5a8966",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_6.bin",
+            "bytes": 33505024,
+            "sha256": "c5b30a68141da79928ff490ab4dcb15a7448a1e09c7726172fcde9034632ef2d",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_7.bin",
+            "bytes": 32000000,
+            "sha256": "4fdaea089394252233bca17fb1c02733942955a15ea137e3a2c0bc9885f6c95c",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_8.bin",
+            "bytes": 30097152,
+            "sha256": "e11b1ca4d8e3e5cf81205a53b5638ff6205ab3fe08bd1bef6684f2679e5e9d8c",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer.json",
+            "bytes": 11422650,
+            "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "bytes": 692,
+            "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95",
+            "cache": null
+          }
+        ]
+      },
+      "generation": {
+        "enable_thinking": false
+      },
+      "play": {
+        "judge_link_advance": 0.774,
+        "self_check": 0.7,
+        "own_words": 8,
+        "quoting": "credit"
+      }
+    },
+    {
+      "id": "systema-v7-qwen3-1.7b-e",
+      "label": "Systema v7 · Qwen3 1.7B",
+      "protocol": "v7",
+      "engine": "webllm",
+      "base_model": "Qwen/Qwen3-1.7B",
+      "quantization": "q4f16_1",
+      "context_window": 2048,
+      "size_bytes": 986150458,
+      "required_features": [
+        "shader-f16"
+      ],
+      "model_lib": {
+        "path": "/vendor/model-libs/Qwen3-1.7B-q4f16_1_cs1k-webgpu.wasm",
+        "bytes": 6589747,
+        "sha256": "363f4dbb789f0518e52295d1f4685d2d61feae4ac4e2a6a95621e4af29450bd7"
+      },
+      "weights": {
+        "revision": "11092153b088adfb77abd4dd59213d846468259a",
+        "local_dir_name": "systema-v7-qwen3-1.7b-e-q4f16_1-MLC",
+        "default_source": "local",
+        "sources": {
+          "local": {
+            "base": "/weights/systema-v7-qwen3-1.7b-e/resolve/11092153b088adfb77abd4dd59213d846468259a/",
+            "hosts": []
+          },
+          "huggingface": {
+            "base": "https://huggingface.co/saidthefox/systema-v7-qwen3-1.7b-e-q4f16_1-MLC/resolve/7d9c1ff86132aa41bfb703ed9985d1417f37c79d/",
+            "hosts": [
+              "https://huggingface.co",
+              "https://*.cdn.hf.co",
+              "https://cas-bridge.xethub.hf.co"
+            ]
+          }
+        },
+        "files": [
+          {
+            "name": "mlc-chat-config.json",
+            "bytes": 2190,
+            "sha256": "a91c0d9713f3cc5c1dd98fa6a89c558d8396d89fd350cae78ef3291c7e47c5aa",
+            "cache": "webllm/config"
+          },
+          {
+            "name": "tensor-cache.json",
+            "bytes": 134335,
+            "sha256": "ccb9c66c73fe88a9ee58b4e52958db8f57675162d7591eb2fc71d2675b6e7fb5",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_0.bin",
+            "bytes": 155582464,
+            "sha256": "670f5b0df5fcb2151b9add53cf76bff9fa77c62915bd2ee699f211714a93daa8",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_1.bin",
+            "bytes": 26529792,
+            "sha256": "9b4ef53b7a9c92c0005677fc036741c6ac33a33a39f7739e0f8ca212fc2b46e2",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_2.bin",
+            "bytes": 28320256,
+            "sha256": "7c199ac6b70e8c16e984c2ff7a6d92b8afcde7f6c7401957adbb7557a6fa211f",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_3.bin",
+            "bytes": 28320256,
+            "sha256": "da799dfa5d5ab541a597ec69511df0a7fbefa3bb2222f5e48b5e2c96618aadbd",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_4.bin",
+            "bytes": 28320256,
+            "sha256": "e5449c4d6020c9edbb8ce5ce71527921afd018a53ed93f13cfbab7bc71060da7",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_5.bin",
+            "bytes": 28320256,
+            "sha256": "5208905aa379965be4db7546781eac09679bac7a2a238d00504f19298e194203",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_6.bin",
+            "bytes": 28320256,
+            "sha256": "ee15eabc985b589521aaf6e00cdbd23abc715f5c9c6e5e6d90d089df30ad5674",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_7.bin",
+            "bytes": 28320256,
+            "sha256": "f6a7b940f6c26b2a76649c5d231f2f7d5c5acd15495bc110f4f059d14ddc91ae",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_8.bin",
+            "bytes": 28320256,
+            "sha256": "52cb29f3c9e84963000eeeba55a0ab4e208f1b09f7365339aa903279757cac8c",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_9.bin",
+            "bytes": 28320256,
+            "sha256": "54882539856dc85c698a0161682816a96ae099371d87a90aa153e6fd7feec827",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_10.bin",
+            "bytes": 28320256,
+            "sha256": "dc0e10c6ad923f1efb1f4eacf524889a8b544e8c40a2adfe74e359f58819991e",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_11.bin",
+            "bytes": 28320256,
+            "sha256": "eb7574ec036a111e026a814b3b494cd8d8dd4b374f5beff391975f877b2fd1c2",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_12.bin",
+            "bytes": 28320256,
+            "sha256": "7a28c62f950486191e2fe926e6429031bc94f9b62dd3d3cec9cc078124b637a3",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_13.bin",
+            "bytes": 28320256,
+            "sha256": "364de0cc2e55a7311c10e1a5fb2158faad74b24defede49e0c8c9bc9d3d578eb",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_14.bin",
+            "bytes": 28320256,
+            "sha256": "df3ff6e67542ff8ac320d9542aeb4996b29edcee8c84440b8021263d5c95ad18",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_15.bin",
+            "bytes": 28320256,
+            "sha256": "4537b47db9043531e5f4fdcd26207a65a5c075e8218bdadfcecc5849cc205f71",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_16.bin",
+            "bytes": 28320256,
+            "sha256": "a01c08a86cd601ce0cae1c7124372dc23b172ebb6dcbe2eb9f37b90ac552c142",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_17.bin",
+            "bytes": 28320256,
+            "sha256": "d02455f738626aa514283e3f3eb7b35af48e5c2b14884bf32953b563a3768cfe",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_18.bin",
+            "bytes": 28320256,
+            "sha256": "d7dfe8a8c747c33d2e76b9d45db86d6deca6a09d69711a4d9f555a747fa55e62",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_19.bin",
+            "bytes": 28320256,
+            "sha256": "de87f8e5651061553a65b92f9a00b6899cdcc31fa11c95ad3bffee4a981a5cae",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_20.bin",
+            "bytes": 28320256,
+            "sha256": "5e0b8a48ac796213ca4ec59f957f93a120e8252481f7a43dec1ff8f33763b666",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_21.bin",
+            "bytes": 28320256,
+            "sha256": "e8cd161b38f916b1ce6c28828f917fc03ab7539c24314033b995f826226a80c9",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_22.bin",
+            "bytes": 28320256,
+            "sha256": "546ef61085956be84379e408c661f21412ac8336dcd5935b2b7259b60e4389d4",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_23.bin",
+            "bytes": 28320256,
+            "sha256": "5a173a4145b2545bf30f4b6fc92456dd81c37f489650e578bfee197d56f5ab64",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_24.bin",
+            "bytes": 28320256,
+            "sha256": "d22ea996aa3a739e708a4fb32edcafb326150ee51d2b3b6a6f594dd4a5e41dd2",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_25.bin",
+            "bytes": 28320256,
+            "sha256": "bf2b4cfb334939cf951be8f18acd8f0d7907153d5f478f5f7c838cc1da9e77ea",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_26.bin",
+            "bytes": 28320256,
+            "sha256": "83717c8f827c23624cc8ab5c9540e00f5413e68cd47e6e5ab7aaf265b68d3fc1",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_27.bin",
+            "bytes": 28320256,
+            "sha256": "3017e04e5bb3f3ed3affb737d952fcf344a6f07c230877caad3268075fedecb8",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_28.bin",
+            "bytes": 28320256,
+            "sha256": "bcc05345cc6496da09df3aa234177396b47f2fb28f2ab3a58b70c5f47b860f26",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_29.bin",
+            "bytes": 21242368,
+            "sha256": "9605e0950e55e533062a9c70ab0113dcf46b56104603b6d04199551d4c82405f",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer.json",
+            "bytes": 11422650,
+            "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "bytes": 692,
+            "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95",
+            "cache": null
+          }
+        ]
+      },
+      "generation": {
+        "enable_thinking": false
+      },
+      "play": {
+        "judge_link_advance": 0.914,
+        "judge_link_strike": 0.065,
+        "self_check": 0.7,
+        "own_words": 8,
+        "quoting": "credit"
+      }
+    },
+    {
+      "id": "systema-v7-qwen3-4b",
+      "label": "Systema v7 · Qwen3 4B",
+      "protocol": "v7",
+      "engine": "webllm",
+      "base_model": "Qwen/Qwen3-4B",
+      "quantization": "q4f16_1",
+      "context_window": 2048,
+      "size_bytes": 2281400381,
+      "required_features": [
+        "shader-f16"
+      ],
+      "model_lib": {
+        "path": "/vendor/model-libs/Qwen3-4B-q4f16_1_cs1k-webgpu.wasm",
+        "bytes": 6874869,
+        "sha256": "2afc399ed01d8ae641beac0528567c8ce22e8c9c7203ba0827c44e13c62be99c"
+      },
+      "weights": {
+        "revision": "b877eb23d2527f3a3e26b041190b981e2bce5435",
+        "local_dir_name": "systema-v7-qwen3-4b-q4f16_1-MLC",
+        "default_source": "local",
+        "sources": {
+          "local": {
+            "base": "/weights/systema-v7-qwen3-4b/resolve/b877eb23d2527f3a3e26b041190b981e2bce5435/",
+            "hosts": []
+          },
+          "huggingface": {
+            "base": "https://huggingface.co/saidthefox/systema-v7-qwen3-4b-q4f16_1-MLC/resolve/573f2467de6ff87c20e6cdaa5894d0b06707e2e1/",
+            "hosts": [
+              "https://huggingface.co",
+              "https://*.cdn.hf.co",
+              "https://cas-bridge.xethub.hf.co"
+            ]
+          }
+        },
+        "files": [
+          {
+            "name": "mlc-chat-config.json",
+            "bytes": 2190,
+            "sha256": "a06b4b6614ddf821224f8b7445308f6ff1cb33d8d03db23e68aab3172668a882",
+            "cache": "webllm/config"
+          },
+          {
+            "name": "tensor-cache.json",
+            "bytes": 180480,
+            "sha256": "59411da642baf0b4b628e3ef6cd3785853e50406bbcecaf043199891e1c9cf05",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_0.bin",
+            "bytes": 194478080,
+            "sha256": "c30b11b37e01fc4e5bc12a6f07bf46f8966b7630c309f0d061213875304d79ea",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_1.bin",
+            "bytes": 24314880,
+            "sha256": "a044562eb5a9c5aabd0957d31a210777a3bbfcdc2a953ed9b6e39faf07d2d77d",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_2.bin",
+            "bytes": 24903680,
+            "sha256": "50a88746dd94e48073cd84734be19280e4d45932f0aeaecd64a90c323b142c19",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_3.bin",
+            "bytes": 31877632,
+            "sha256": "0f65631f1734ad4f6063ad5ee6dc6505450079adc2a4aca0213dfc6951344aa5",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_4.bin",
+            "bytes": 24903680,
+            "sha256": "4f68a0e767acb527c370ff67bd7cccf0d5f470edf57bae904c9028d0227ea613",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_5.bin",
+            "bytes": 31877632,
+            "sha256": "c93ee367d5511b8e9be71ee4d6ab82bb9cbf2b37cb06beab59dbf22e92552747",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_6.bin",
+            "bytes": 24903680,
+            "sha256": "d655f61b6a32ab90de583d3f2415e4b39429db90fdab4579951c9f037e4b6050",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_7.bin",
+            "bytes": 31877632,
+            "sha256": "1a43ad621d9cdea954eb438052f049095cdb8f5e532df1e5a30a7252b0ea524a",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_8.bin",
+            "bytes": 24903680,
+            "sha256": "2fa6fc5d2ff19613577e8e2e9b5bb5ef522f54941586b70617032abf5dc71c38",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_9.bin",
+            "bytes": 31877632,
+            "sha256": "78f29261d1b5b781f45cd1b79f034551d61f916fd365a25412ab779cb70e5c77",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_10.bin",
+            "bytes": 24903680,
+            "sha256": "e38847d34f23095cd12155532ec0249acef52acc5728388ba89a096ba1bd1514",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_11.bin",
+            "bytes": 31877632,
+            "sha256": "e3f342e1d988b240c881bff840ae797173267d712e969da0b786020a38241631",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_12.bin",
+            "bytes": 24903680,
+            "sha256": "1e331aec2555b06959012be429ffa3cb06a3c76d1d4d15b23c885b5d46bc160a",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_13.bin",
+            "bytes": 31877632,
+            "sha256": "831e99ad6fe3062845ced13ac48ee23c523d1e52bccb7795adc9b9ec0e8c82c2",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_14.bin",
+            "bytes": 24903680,
+            "sha256": "a41a5f8998e08a2e15d932638eb20b5c3156705015a7d15ef5d89929b0191645",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_15.bin",
+            "bytes": 31877632,
+            "sha256": "aad3804044e0139f748be78b96c91ae161b1c0b4ea40485c211fd90308d6d936",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_16.bin",
+            "bytes": 24903680,
+            "sha256": "f689415d57f76eeb2e8f59a41463cfc3963a5ffb1992ec376d3bf2b4cfbcfdbf",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_17.bin",
+            "bytes": 31877632,
+            "sha256": "4154da9fd10a7df6feb24329cebafda503668d088951af8b60153151db7a3b9a",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_18.bin",
+            "bytes": 24903680,
+            "sha256": "bafcef3f524834c8792e7dd1790159d92af194e4f3a4486f679aeb42b3e0243a",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_19.bin",
+            "bytes": 31877632,
+            "sha256": "232967ded5cbf5eff07820776e9250f01ef1733d37fa5b73cb153da87404f854",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_20.bin",
+            "bytes": 24903680,
+            "sha256": "3aab8a3e3593ba473bb1994004a7decb0f1af8740784760ce9ff602cc5bee3b9",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_21.bin",
+            "bytes": 31877632,
+            "sha256": "ed06027d7dbd76b6e626ae419b265565084388dafa59322a4cdee1d34f312f22",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_22.bin",
+            "bytes": 24903680,
+            "sha256": "4fe961fb41053ef34e3716b0af18faca11a29d9fbd20959738836f851713e21b",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_23.bin",
+            "bytes": 31877632,
+            "sha256": "f723383b267aac4d721f9adfa771c3d4435aad9d0dd5e58c842e91d0c0e31deb",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_24.bin",
+            "bytes": 24903680,
+            "sha256": "59e9f14f580af09f70720c520b35fba24632580a5f82f94d1f6cab0c2139eb80",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_25.bin",
+            "bytes": 31877632,
+            "sha256": "caa221be5b96249797ac9927aa1ae8137624d74f1c6c378f9642270995246c10",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_26.bin",
+            "bytes": 24903680,
+            "sha256": "e3e19494907ac97e43c1f14925a67ad73a3768db8ca274de40206462273ae648",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_27.bin",
+            "bytes": 31877632,
+            "sha256": "f5304b24156fcad946209b7f5dfeaaa6720af63fb1c4bd5b19b2bbe362bbff47",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_28.bin",
+            "bytes": 24903680,
+            "sha256": "0c771d347eadc19dd98278f09a58e051f6f3614b22ab4828def62cb090be34ee",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_29.bin",
+            "bytes": 31877632,
+            "sha256": "b34455a50c46ef67a2c9a926610c6b896b8eb539c09f0128183e55e208e19bf3",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_30.bin",
+            "bytes": 24903680,
+            "sha256": "770a517997b10b897f38a9b58cea36c9c7a27f0d28efe4da772e7077f9f98c95",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_31.bin",
+            "bytes": 31877632,
+            "sha256": "e5bd7e4d75f1641bebd127f2ae6c7ba99b569976f44fbbc44a1ae4ea4edc8975",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_32.bin",
+            "bytes": 24903680,
+            "sha256": "31eb3de8687ca5202bd3b459f7450006de9614ab8ab6ed981ecb7818de1adf6b",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_33.bin",
+            "bytes": 31877632,
+            "sha256": "a6c57497d3597550ce94e6e964598bcbff7cf56bed7b493e0363f1639efdf948",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_34.bin",
+            "bytes": 24903680,
+            "sha256": "360d9b1c6887734cb8d296f215832128a469b45a76ce1d47990293fef513ec58",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_35.bin",
+            "bytes": 31877632,
+            "sha256": "d47c93a410ff08634d128c030ffa14377bb156d4d6057d55ae9f5bcb0a4cea39",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_36.bin",
+            "bytes": 24903680,
+            "sha256": "3c4f51fa99f5b5b6595b7a3ab1504f5c61e9683ea67a17130c22f2f813a91ecc",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_37.bin",
+            "bytes": 31877632,
+            "sha256": "d516efeeea7018195abf690fa23f3c52c04fbef40500eb4e6461a835d74adbd7",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_38.bin",
+            "bytes": 24903680,
+            "sha256": "0b0371613716790f07c2088c04bed212f8b50d237f8a0d7d4af04760417b9a66",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_39.bin",
+            "bytes": 31877632,
+            "sha256": "ffe2233319bbbf9ba9af60d3cd3f561f476a886f9d839ee71862fc9c3a6ca310",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_40.bin",
+            "bytes": 24903680,
+            "sha256": "b089518f667f70cbc82039e03e44e54f8b2de2d3bf337f983039a448c093b20d",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_41.bin",
+            "bytes": 31877632,
+            "sha256": "dac2c13634d5228cdc5f3c97afad1da906eedbad734b67ef9fb141432018ddbc",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_42.bin",
+            "bytes": 24903680,
+            "sha256": "01c8936fde77bc86ec100afe81255e5501d91ec8ccce5a5de76f1fce0d6942a3",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_43.bin",
+            "bytes": 31877632,
+            "sha256": "eda9cbc856c1b244ead950aecc82b73992198a9becee6794618f53123611e53c",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_44.bin",
+            "bytes": 24903680,
+            "sha256": "86fd964b7edd0517f37c4f06089f109129640214c07c896d633b6d3d6a1f7735",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_45.bin",
+            "bytes": 31877632,
+            "sha256": "ab466292e3c77d195db465bea7e6d63cd8a5554d0eac5a645ab9537bfb8bd6f7",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_46.bin",
+            "bytes": 24903680,
+            "sha256": "b34bb0a192d38877e1336629e2f117713c9d82685be620ba4a8e9aa57e2a2631",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_47.bin",
+            "bytes": 31877632,
+            "sha256": "c6f4626c37b519b0839f576c440d649954dbf902798f1947c59088d4501b7aad",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_48.bin",
+            "bytes": 24903680,
+            "sha256": "ef1b5ddecb9b90a3bcb72b0fdadacfdba49bc8768e23234446609e7fd1ccd1ba",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_49.bin",
+            "bytes": 31877632,
+            "sha256": "de17483b0349d7be732804f89f49a3618595727ff338b5003ad2306b8cf9be33",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_50.bin",
+            "bytes": 24903680,
+            "sha256": "bd52642ec01606853d61eb945bac2391dae07d48c769985ec40d8c1d157eaa7e",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_51.bin",
+            "bytes": 31877632,
+            "sha256": "a9e125cba6e9493b88c18c88aa8dea8f92192228076add04c7cd54badbe55de5",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_52.bin",
+            "bytes": 24903680,
+            "sha256": "08cb4e97ed7f9ad46a3a57ceb0e7478346921dc06547fa0c28a922dbd52d6bd5",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_53.bin",
+            "bytes": 31877632,
+            "sha256": "689b04af9913736b10fecbc832a5406840753688ef6f745774e68357f90656cb",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_54.bin",
+            "bytes": 24903680,
+            "sha256": "47fa04199fa2f4b6e3d77f33f3e79cfc1c7f48f9675073f5e58347bac3de8099",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_55.bin",
+            "bytes": 31877632,
+            "sha256": "35ccd002571ae50ddc65d042e48a489e013f3f54d7c5c3d689fa6a67cf1a5950",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_56.bin",
+            "bytes": 24903680,
+            "sha256": "e5a760b40d663878df695981af16236b4e3400ff6f13acc3ca9765e8429c91d8",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_57.bin",
+            "bytes": 31877632,
+            "sha256": "38f5440071f1a7d3a46ed5a2ae751bf127650fb2aab15f56d8cf7ae5248150cf",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_58.bin",
+            "bytes": 24903680,
+            "sha256": "067f3694a726cd6b35a47ece19fcccf94d52d553f41030a769137542d5f8ec7d",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_59.bin",
+            "bytes": 31877632,
+            "sha256": "4fc9157351a5a624c45ef858d21f19274e64d5ab85338f05e4c642a07e124664",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_60.bin",
+            "bytes": 24903680,
+            "sha256": "eadbd07a6ff9699e6e187dd6e752bc7d54208d25a06bd609a628df25c82284a7",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_61.bin",
+            "bytes": 31877632,
+            "sha256": "10663d684ae2108d158a8ae6d972b4d29c646519c01d83b61c63b7a33f4b465d",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_62.bin",
+            "bytes": 24903680,
+            "sha256": "38f07ca7a65e867ff17ed8489b9526b6a7dbf84821c5b7e4c8f858b3dec6bf77",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_63.bin",
+            "bytes": 31877632,
+            "sha256": "ba794c84b78b79d016a0534b2a2e1e8a59460d38841a60cc3a3f996ab6b9cb6f",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_64.bin",
+            "bytes": 24903680,
+            "sha256": "c826ba94b85992ab4af2c3837d00ed1975d1d76a7c4115809513e8b5fbd04bea",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_65.bin",
+            "bytes": 31877632,
+            "sha256": "42bdeaaaee966ddca10cc038d0a05f967ee1a14f0f8195b5721478ce1e1a4649",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_66.bin",
+            "bytes": 24903680,
+            "sha256": "c172bae048da7d8c1f15ccb5a92efdfa81b424dfb05c37805ce7c8f316145a90",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_67.bin",
+            "bytes": 31877632,
+            "sha256": "29d2276176d22d99ef4be26ad587324919afe9c16426b6e26f894e09f0858866",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_68.bin",
+            "bytes": 24903680,
+            "sha256": "d185cdfa9bf22fcc6ce2fb6ccf0e0a31d814e675e1a7b794da5dc314ac0e576f",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_69.bin",
+            "bytes": 31877632,
+            "sha256": "5b98f309013807ab14479f113fd5a6c0d7df7fd4aec85eed1ccc05093a36566a",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_70.bin",
+            "bytes": 24903680,
+            "sha256": "a5bb2411c09e61818b155b7835eabd00576df79957f63ed9f2157bf5fb2dc11a",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_71.bin",
+            "bytes": 31877632,
+            "sha256": "75d08469bbdfc67c0f72c232cf6abcea76e22cfd6cb8079395e7c8bad5e1ab0e",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_72.bin",
+            "bytes": 24903680,
+            "sha256": "a749eb8fe5d2c274b0be35fdeedf6d987ce2ac8769429d3c0360a54fec5fdbd5",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "params_shard_73.bin",
+            "bytes": 31877632,
+            "sha256": "1da652647ccc946ee65259830b3fb0134bb73d6b02bf59ccd9163cd336081b72",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer.json",
+            "bytes": 11422650,
+            "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+            "cache": "webllm/model"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "bytes": 692,
+            "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95",
+            "cache": null
+          }
+        ]
+      },
+      "generation": {
+        "enable_thinking": false
+      },
+      "play": {
+        "judge_link_advance": 0.98,
+        "judge_link_strike": 0.19,
+        "self_check": 0.7,
+        "own_words": 8,
+        "quoting": "credit"
+      }
+    }
+  ]
+}

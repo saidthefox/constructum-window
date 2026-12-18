@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "about": "Every third-party file below brain/vendor/, with its origin and SHA-256. brain/server.js serves exactly these paths and refuses to start if a digest differs.",
+  "packages": [
+    {
+      "name": "@mlc-ai/web-llm",
+      "version": "0.2.89",
+      "license": "Apache-2.0",
+      "source": "https://registry.npmjs.org/@mlc-ai/web-llm/-/web-llm-0.2.89.tgz",
+      "fetched_with": "npm pack @mlc-ai/web-llm@0.2.89",
+      "tarball_integrity": "sha512-DfWwDED9Lrdh3IspBvDiJypGqQ4KVrjz1FYNQc9fqNOyetpk8QvWj75mld8aEaGGWfU1/83yNZw5vFI6599Fxg==",
+      "tarball_sha256": "26cfeff1c687dbe3257a6e41db86a1ea454644e05a928e05c66f6fc7cafffd4a",
+      "bundles": [
+        "@mlc-ai/web-runtime@0.28.0-dev2 (Apache-2.0)",
+        "@mlc-ai/web-tokenizers (Apache-2.0)",
+        "@mlc-ai/web-xgrammar@0.1.27 (Apache-2.0)",
+        "loglevel (MIT)",
+        "tslib helpers (0BSD)"
+      ],
+      "files": [
+        {
+          "path": "vendor/web-llm-0.2.89/index.js",
+          "bytes": 6822309,
+          "sha256": "2655840c7eb90cd8b310a3e3394a91fae30d20012fd8274e9291d688e88325b5",
+          "tarball_path": "package/lib/index.js",
+          "role": "runtime"
+        }
+      ]
+    },
+    {
+      "name": "mlc-ai/binary-mlc-llm-libs: Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm",
+      "version": "v0_2_87/base (the modelVersion @mlc-ai/web-llm 0.2.89 names)",
+      "license": "No licence file in the upstream repository; compiled from mlc-llm and Apache TVM, both Apache-2.0. Unverified.",
+      "source": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm",
+      "source_pinned": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/146ed9cd4b4062e967b017fd2291f7106b50599f/web-llm-models/v0_2_87/base/Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm",
+      "source_commit": "146ed9cd4b4062e967b017fd2291f7106b50599f",
+      "source_commit_date": "2026-10-30T15:35:26Z",
+      "fetched_with": "curl, 2026-12-10; the main and commit-pinned URLs returned identical bytes",
+      "files": [
+        {
+          "path": "vendor/model-libs/Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm",
+          "bytes": 6561594,
+          "sha256": "b277797fff1240baaba6782b7ba671834f861022b9283c93fcb4bb7c06d0373d",
+          "role": "model_lib"
+        }
+      ]
+    },
+    {
+      "name": "mlc-ai/binary-mlc-llm-libs: Qwen3-1.7B-q4f16_1_cs1k-webgpu.wasm",
+      "version": "v0_2_87/base (the modelVersion @mlc-ai/web-llm 0.2.89 names)",
+      "license": "No licence file in the upstream repository; compiled from mlc-llm and Apache TVM, both Apache-2.0. Unverified.",
+      "source": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen3-1.7B-q4f16_1_cs1k-webgpu.wasm",
+      "source_pinned": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/146ed9cd4b4062e967b017fd2291f7106b50599f/web-llm-models/v0_2_87/base/Qwen3-1.7B-q4f16_1_cs1k-webgpu.wasm",
+      "source_commit": "146ed9cd4b4062e967b017fd2291f7106b50599f",
+      "source_commit_date": "2026-10-30T15:35:26Z",
+      "fetched_with": "twice on 2026-12-11, the second time with curl from the commit-pinned URL; both fetches returned identical bytes",
+      "files": [
+        {
+          "path": "vendor/model-libs/Qwen3-1.7B-q4f16_1_cs1k-webgpu.wasm",
+          "bytes": 6589747,
+          "sha256": "363f4dbb789f0518e52295d1f4685d2d61feae4ac4e2a6a95621e4af29450bd7",
+          "role": "model_lib"
+        }
+      ]
+    },
+    {
+      "name": "mlc-ai/binary-mlc-llm-libs: Qwen3-4B-q4f16_1_cs1k-webgpu.wasm",
+      "version": "v0_2_87/base (the modelVersion @mlc-ai/web-llm 0.2.89 names)",
+      "license": "No licence file in the upstream repository; compiled from mlc-llm and Apache TVM, both Apache-2.0. Unverified.",
+      "source": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen3-4B-q4f16_1_cs1k-webgpu.wasm",
+      "source_pinned": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/146ed9cd4b4062e967b017fd2291f7106b50599f/web-llm-models/v0_2_87/base/Qwen3-4B-q4f16_1_cs1k-webgpu.wasm",
+      "source_commit": "146ed9cd4b4062e967b017fd2291f7106b50599f",
+      "source_commit_date": "2026-10-30T15:35:26Z",
+      "fetched_with": "twice on 2026-12-11, the second time with curl from the commit-pinned URL; both fetches returned identical bytes",
+      "files": [
+        {
+          "path": "vendor/model-libs/Qwen3-4B-q4f16_1_cs1k-webgpu.wasm",
+          "bytes": 6874869,
+          "sha256": "2afc399ed01d8ae641beac0528567c8ce22e8c9c7203ba0827c44e13c62be99c",
+          "role": "model_lib"
+        }
+      ]
+    },
+    {
+      "name": "licence texts",
+      "version": "as shipped in the packages above",
+      "source": "web-llm-0.2.89.tgz package/LICENSE; loglevel-1.9.2.tgz package/LICENSE-MIT (https://registry.npmjs.org/loglevel/-/loglevel-1.9.2.tgz)",
+      "files": [
+        {
+          "path": "vendor/licenses/web-llm-Apache-2.0.txt",
+          "bytes": 11726,
+          "sha256": "87935f332472db09253871326ef23d5d6a45f4fd2e6c96772f72052866dfab0d",
+          "role": "licence"
+        },
+        {
+          "path": "vendor/licenses/loglevel-MIT.txt",
+          "bytes": 1075,
+          "sha256": "18e8cf5f0dbaf13d9562e93b9bef79aff2acff18fab698c2d589d2159375a1f9",
+          "role": "licence"
+        }
+      ]
+    }
+  ]
+}

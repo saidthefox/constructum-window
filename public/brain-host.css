@@ -1,0 +1,396 @@
+/* Styles for the on-device model panel (brain-host.js). Classes only: the panel sets no inline
+   style. Colors come from the Window's own variables, with fallbacks for a page that lacks them.
+   Text is never smaller than 12px and every control is at least 44px tall. */
+.systema-brain-frame {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sb-panel {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line, rgba(0, 255, 249, .18));
+  border-radius: 12px;
+  background: var(--bg, #050816);
+  color: var(--txt, var(--ink, #e2e8f0));
+  font-size: 14px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.sb-panel [hidden] {
+  display: none;
+}
+
+.sb-title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--cyan, #00fff9);
+}
+
+.sb-text {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.sb-faint {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.sb-status {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--gold, #ffd166);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sb-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line, rgba(0, 255, 249, .18));
+  border-radius: 10px;
+  background: transparent;
+  color: var(--txt, var(--ink, #e2e8f0));
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sb-button.sb-primary {
+  border-color: var(--cyan, #00fff9);
+  color: var(--cyan, #00fff9);
+}
+
+.sb-button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.sb-button:focus-visible {
+  outline: 2px solid var(--gold, #ffd166);
+  outline-offset: 2px;
+}
+
+.sb-progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--cyan, #00fff9);
+}
+
+.sb-confirm,
+.sb-proposal {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--gold, #ffd166);
+  border-radius: 10px;
+}
+
+.sb-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.sb-log-item {
+  font-size: 12px;
+  opacity: .85;
+  overflow-wrap: anywhere;
+}
+
+.sb-local {
+  display: grid;
+  gap: 10px;
+}
+
+.sb-label {
+  display: grid;
+  gap: 4px;
+}
+
+.sb-label-text {
+  margin: 0;
+  font-size: 12px;
+  opacity: .85;
+}
+
+.sb-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, rgba(0, 255, 249, .18));
+  border-radius: 10px;
+  background: transparent;
+  color: var(--txt, var(--ink, #e2e8f0));
+  font: inherit;
+  /* 16px: a smaller field makes iOS zoom the page when it is focused */
+  font-size: 16px;
+}
+
+.sb-input:focus-visible {
+  outline: 2px solid var(--gold, #ffd166);
+  outline-offset: 2px;
+}
+
+/* The first-run walk: one question per screen. */
+.sb-step {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold, #ffd166);
+}
+
+.sb-heading {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--txt, var(--ink, #e2e8f0));
+  overflow-wrap: anywhere;
+}
+
+.sb-options {
+  display: grid;
+  gap: 8px;
+}
+
+/* A choice with a name and one line about it; the chosen one is outlined. */
+.sb-button.sb-option {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.sb-option-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cyan, #00fff9);
+  overflow-wrap: anywhere;
+}
+
+.sb-option-about {
+  font-size: 13px;
+  opacity: .9;
+  overflow-wrap: anywhere;
+}
+
+.sb-button.sb-option[aria-pressed="true"] {
+  border-color: var(--gold, #ffd166);
+  box-shadow: inset 0 0 0 1px var(--gold, #ffd166);
+}
+
+.sb-button.sb-option[aria-pressed="true"] .sb-option-name {
+  color: var(--gold, #ffd166);
+}
+
+/* After the walk: what was chosen, with a button to change each. */
+.sb-settings {
+  display: grid;
+  gap: 8px;
+}
+
+.sb-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-setting-words {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sb-setting-value {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* One move in plain words. */
+.sb-move {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--gold, #ffd166);
+  border-radius: 10px;
+}
+
+.sb-move-target {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cyan, #00fff9);
+  overflow-wrap: anywhere;
+}
+
+.sb-move-quote {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--line, rgba(0, 255, 249, .18));
+  font-size: 14px;
+  max-height: 168px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.sb-nav {
+  justify-content: space-between;
+}
+
+.sb-nav .sb-button {
+  flex: 1 1 120px;
+}
+
+.sb-wide {
+  width: 100%;
+}
+
+/* A next-step button under a card the page itself drew. */
+.sb-after {
+  margin-top: 12px;
+}
+
+/* the person names two entries; the model says how they relate */
+.sb-link {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(0, 255, 249, 0.25);
+  border-radius: 10px;
+}
+
+.sb-link > p {
+  margin: 0;
+}
+
+.sb-matches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sb-match {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+/* what the chosen style comes to on the chosen model */
+.sb-does {
+  display: grid;
+  gap: 4px;
+}
+
+.sb-does > p {
+  margin: 0;
+}
+
+.sb-does-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.sb-does-value {
+  text-align: right;
+  color: var(--cyan, #00fff9);
+}
+
+/* A v7 model's controls: the notes an entry is written from, and an entry the person judges. */
+.sb-notes {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.sb-hand {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(0, 255, 249, 0.25);
+  border-radius: 10px;
+}
+
+.sb-hand > p {
+  margin: 0;
+}
+
+.sb-checks {
+  display: grid;
+  gap: 6px;
+}
+
+.sb-check {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: start;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.sb-tick {
+  width: 24px;
+  height: 24px;
+  margin: 10px;
+}
+
+.sb-check-text {
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.sb-guide {
+  display: grid;
+  gap: 6px;
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+.sb-guide > p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* The game's models as files for a model app: plain links, each a full-width tap target. */
+.sb-files {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line, #2a2f3a);
+}
+.sb-files-list {
+  margin: 6px 0;
+}
+.sb-file {
+  display: block;
+  min-height: 44px;
+  padding: 12px 0;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: var(--cyan, #7fd6e0);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}

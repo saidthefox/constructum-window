@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "about": "Small models trained on Systema's public record, for playing on your own device. Help renders this list. Per model: id, name, base, sizeLabel, tier (tiny, small, medium or large), goodAt, scores.note, link, status (published, pending or site; a pending model shows Coming soon instead of its link; a site model has no link: this site's own Play on this phone panel downloads it, and the card says where to choose it). file is an optional https link to the model as one file for a model app (a site model's GGUF page): the card and the Play on this phone panel both link it, so a browser that cannot run the model in the page still reaches it. Every field but name is optional. A site model's id is its id in the model origin's list (brain/models.json). i18n may carry sizeLabel, goodAt and note per language (es, pt, th, ja, ko); a language left out reads in English.",
+  "models": [
+    {
+      "id": "systema-v6-qwen3-0.6b",
+      "name": "Systema v6 0.6B",
+      "base": "Qwen3 0.6B",
+      "sizeLabel": "About 400 MB download",
+      "tier": "tiny",
+      "goodAt": "Runs on most phones. Files, links and judges, but about one entry in four comes out malformed",
+      "scores": {
+        "note": "Judging matches the court 60% of the time (a coin flip is 50%). Trained December 2026"
+      },
+      "link": "https://huggingface.co/saidthefox/systema-v6-qwen3-0.6b-GGUF",
+      "status": "published",
+      "i18n": {
+        "es": {
+          "sizeLabel": "Descarga de unos 400 MB",
+          "goodAt": "Funciona en la mayoría de los teléfonos. Presenta, enlaza y juzga, pero cerca de una de cada cuatro entradas sale mal formada",
+          "note": "Al juzgar coincide con el tribunal el 60% de las veces (al azar sería el 50%). Entrenado en diciembre de 2026"
+        },
+        "pt": {
+          "sizeLabel": "Download de cerca de 400 MB",
+          "goodAt": "Funciona na maioria dos telemóveis. Apresenta, liga e julga, mas cerca de uma em cada quatro entradas sai mal formada",
+          "note": "Ao julgar, concorda com o tribunal 60% das vezes (ao acaso seria 50%). Treinado em dezembro de 2026"
+        },
+        "th": {
+          "sizeLabel": "ดาวน์โหลดประมาณ 400 MB",
+          "goodAt": "ใช้ได้บนโทรศัพท์ส่วนใหญ่ ยื่น เชื่อมโยง และตัดสินได้ แต่รายการราวหนึ่งในสี่มีรูปแบบผิด",
+          "note": "ผลตัดสินตรงกับศาล 60% (การเดาสุ่มได้ 50%) ฝึกเมื่อเดือนธันวาคม 2026"
+        },
+        "ja": {
+          "sizeLabel": "ダウンロード約 400 MB",
+          "goodAt": "ほとんどのスマートフォンで動きます。提出・関連付け・審査ができますが、エントリーの約 4 件に 1 件は形式が崩れます",
+          "note": "審査の結果が法廷と一致する割合は 60%(当てずっぽうなら 50%)。2026 年 12 月に学習"
+        },
+        "ko": {
+          "sizeLabel": "다운로드 약 400 MB",
+          "goodAt": "대부분의 휴대폰에서 동작합니다. 제출, 연결, 판정을 하지만 항목 넷 중 하나쯤은 형식이 어긋납니다",
+          "note": "판정이 법정과 일치하는 비율은 60%입니다(무작위는 50%). 2026년 12월에 학습"
+        }
+      }
+    },
+    {
+      "id": "systema-v6-minicpm5-2b",
+      "name": "Systema v6 2B",
+      "base": "MiniCPM5 2B",
+      "sizeLabel": "About 1.6 GB download",
+      "tier": "medium",
+      "goodAt": "The most reliable at filing well-formed entries and links",
+      "scores": {
+        "note": "Judging matches the court 58% of the time (a coin flip is 50%). Trained December 2026"
+      },
+      "link": "https://huggingface.co/saidthefox/systema-v6-minicpm5-2b-GGUF",
+      "status": "published",
+      "i18n": {
+        "es": {
+          "sizeLabel": "Descarga de unos 1.6 GB",
+          "goodAt": "El más fiable para presentar entradas y enlaces bien formados",
+          "note": "Al juzgar coincide con el tribunal el 58% de las veces (al azar sería el 50%). Entrenado en diciembre de 2026"
+        },
+        "pt": {
+          "sizeLabel": "Download de cerca de 1.6 GB",
+          "goodAt": "O mais fiável a apresentar entradas e ligações bem formadas",
+          "note": "Ao julgar, concorda com o tribunal 58% das vezes (ao acaso seria 50%). Treinado em dezembro de 2026"
+        },
+        "th": {
+          "sizeLabel": "ดาวน์โหลดประมาณ 1.6 GB",
+          "goodAt": "เชื่อถือได้ที่สุดในการยื่นรายการและการเชื่อมโยงที่มีรูปแบบถูกต้อง",
+          "note": "ผลตัดสินตรงกับศาล 58% (การเดาสุ่มได้ 50%) ฝึกเมื่อเดือนธันวาคม 2026"
+        },
+        "ja": {
+          "sizeLabel": "ダウンロード約 1.6 GB",
+          "goodAt": "形式の整ったエントリーと関連付けを最も安定して提出できます",
+          "note": "審査の結果が法廷と一致する割合は 58%(当てずっぽうなら 50%)。2026 年 12 月に学習"
+        },
+        "ko": {
+          "sizeLabel": "다운로드 약 1.6 GB",
+          "goodAt": "형식이 올바른 항목과 연결을 가장 안정적으로 제출합니다",
+          "note": "판정이 법정과 일치하는 비율은 58%입니다(무작위는 50%). 2026년 12월에 학습"
+        }
+      }
+    },
+    {
+      "id": "systema-v6-qwen3-4b",
+      "name": "Systema v6 4B",
+      "base": "Qwen3 4B",
+      "sizeLabel": "About 2.5 GB download",
+      "tier": "large",
+      "goodAt": "The best judge of the series; needs a recent phone or a laptop",
+      "scores": {
+        "note": "Judging matches the court 66% of the time (a coin flip is 50%). Trained December 2026"
+      },
+      "link": "https://huggingface.co/saidthefox/systema-v6-qwen3-4b-GGUF",
+      "status": "published",
+      "i18n": {
+        "es": {
+          "sizeLabel": "Descarga de unos 2.5 GB",
+          "goodAt": "El mejor juez de la serie; necesita un teléfono reciente o un portátil",
+          "note": "Al juzgar coincide con el tribunal el 66% de las veces (al azar sería el 50%). Entrenado en diciembre de 2026"
+        },
+        "pt": {
+          "sizeLabel": "Download de cerca de 2.5 GB",
+          "goodAt": "O melhor juiz da série; precisa de um telemóvel recente ou de um portátil",
+          "note": "Ao julgar, concorda com o tribunal 66% das vezes (ao acaso seria 50%). Treinado em dezembro de 2026"
+        },
+        "th": {
+          "sizeLabel": "ดาวน์โหลดประมาณ 2.5 GB",
+          "goodAt": "ตัดสินได้ดีที่สุดในชุดนี้ ต้องใช้โทรศัพท์รุ่นใหม่หรือแล็ปท็อป",
+          "note": "ผลตัดสินตรงกับศาล 66% (การเดาสุ่มได้ 50%) ฝึกเมื่อเดือนธันวาคม 2026"
+        },
+        "ja": {
+          "sizeLabel": "ダウンロード約 2.5 GB",
+          "goodAt": "このシリーズで審査が最も正確。新しめのスマートフォンかノートパソコンが必要です",
+          "note": "審査の結果が法廷と一致する割合は 66%(当てずっぽうなら 50%)。2026 年 12 月に学習"
+        },
+        "ko": {
+          "sizeLabel": "다운로드 약 2.5 GB",
+          "goodAt": "이 시리즈에서 판정이 가장 정확합니다. 최신 휴대폰이나 노트북이 필요합니다",
+          "note": "판정이 법정과 일치하는 비율은 66%입니다(무작위는 50%). 2026년 12월에 학습"
+        }
+      }
+    },
+    {
+      "id": "systema-minion-0.6b-v4",
+      "name": "Systema Minion 0.6B (v4)",
+      "base": "Qwen3 0.6B",
+      "sizeLabel": "About 400 MB download",
+      "tier": "tiny",
+      "goodAt": "Judging and relating entries; it cannot file new entries",
+      "scores": {
+        "note": "Trained in July 2026 on older game formats"
+      },
+      "link": "https://huggingface.co/saidthefox/systema-minion-0.6b-v4-GGUF",
+      "status": "published",
+      "i18n": {
+        "es": {
+          "sizeLabel": "Descarga de unos 400 MB",
+          "goodAt": "Juzgar y relacionar entradas; no puede presentar entradas nuevas",
+          "note": "Entrenado en julio de 2026 con formatos antiguos del juego"
+        },
+        "pt": {
+          "sizeLabel": "Download de cerca de 400 MB",
+          "goodAt": "Julgar e relacionar entradas; não consegue apresentar entradas novas",
+          "note": "Treinado em julho de 2026 com formatos antigos do jogo"
+        },
+        "th": {
+          "sizeLabel": "ดาวน์โหลดประมาณ 400 MB",
+          "goodAt": "ตัดสินและเชื่อมโยงรายการ แต่ยื่นรายการใหม่ไม่ได้",
+          "note": "ฝึกเมื่อเดือนกรกฎาคม 2026 ด้วยรูปแบบเกมรุ่นเก่า"
+        },
+        "ja": {
+          "sizeLabel": "ダウンロード約 400 MB",
+          "goodAt": "エントリーの審査と関連付けが得意。新しいエントリーの提出はできません",
+          "note": "2026 年 7 月に、ゲームの古い形式で学習"
+        },
+        "ko": {
+          "sizeLabel": "다운로드 약 400 MB",
+          "goodAt": "항목을 판정하고 서로 잇는 일에 강합니다. 새 항목은 제출하지 못합니다",
+          "note": "2026년 7월에 게임의 예전 형식으로 학습"
+        }
+      }
+    },
+    {
+      "id": "systema-v7-qwen3-0.6b-e",
+      "name": "Systema v7 0.6B",
+      "base": "Qwen3 0.6B",
+      "sizeLabel": "347 MB download, from Hugging Face",
+      "tier": "tiny",
+      "goodAt": "The smallest of the three. Proposes \"is a kind of\" links and shows ADVANCE votes on pending links; its entry drafts need your editing",
+      "scores": {
+        "note": "Of the ADVANCE votes it shows on pending links, 36 of 42 matched the court; it shows no STRIKE. Blind readers would advance 16 of its 21 link proposals. Trained December 2026; ran on an iPhone in World App on 13 December 2026"
+      },
+      "file": "https://huggingface.co/saidthefox/systema-v7-qwen3-0.6b-e-GGUF",
+      "status": "site",
+      "i18n": {
+        "es": {
+          "sizeLabel": "Descarga de 347 MB, desde Hugging Face",
+          "goodAt": "El más pequeño de los tres. Propone enlaces \"es un tipo de\" y muestra votos ADVANCE sobre enlaces pendientes; sus borradores de entradas necesitan que los edites",
+          "note": "De los votos ADVANCE que muestra sobre enlaces pendientes, 36 de 42 coincidieron con el tribunal; no muestra STRIKE. Lectores a ciegas aprobarían 16 de sus 21 propuestas de enlace. Entrenado en diciembre de 2026; funcionó en un iPhone dentro de World App el 13 de diciembre de 2026"
+        },
+        "pt": {
+          "sizeLabel": "Download de 347 MB, a partir do Hugging Face",
+          "goodAt": "O menor dos três. Propõe ligações \"é um tipo de\" e mostra votos ADVANCE em ligações pendentes; seus rascunhos de entradas precisam da sua edição",
+          "note": "Dos votos ADVANCE que mostra em ligações pendentes, 36 de 42 coincidiram com o tribunal; não mostra STRIKE. Leitores às cegas aprovariam 16 das suas 21 propostas de ligação. Treinado em dezembro de 2026; rodou em um iPhone dentro do World App em 13 de dezembro de 2026"
+        },
+        "th": {
+          "sizeLabel": "ดาวน์โหลด 347 MB จาก Hugging Face",
+          "goodAt": "เล็กที่สุดในสามรุ่น เสนอการเชื่อมโยงแบบ \"เป็นชนิดหนึ่งของ\" และแสดงคะแนน ADVANCE ต่อการเชื่อมโยงที่รอตัดสิน ร่างรายการของมันต้องให้คุณแก้ไข",
+          "note": "ในคะแนน ADVANCE ที่แสดงต่อการเชื่อมโยงที่รอตัดสิน 36 จาก 42 ตรงกับศาล ไม่แสดง STRIKE ผู้อ่านแบบไม่รู้ที่มาจะให้ผ่าน 16 จาก 21 ข้อเสนอการเชื่อมโยงของมัน ฝึกเมื่อเดือนธันวาคม 2026 รันบน iPhone ใน World App ได้แล้วเมื่อวันที่ 13 ธันวาคม 2026"
+        },
+        "ja": {
+          "sizeLabel": "Hugging Face から 347 MB をダウンロード",
+          "goodAt": "3 つのうち最小。「〜の一種」の関連付けを提案し、保留中の関連付けに ADVANCE の票を示します。エントリーの下書きはあなたの手直しが必要です",
+          "note": "保留中の関連付けに示した ADVANCE の票のうち、42 件中 36 件が法廷と一致。STRIKE は示しません。ブラインドで読んだ審査者は、関連付けの提案 21 件中 16 件を通すと判断。2026 年 12 月に学習。2026 年 12 月 13 日に World App 内の iPhone で動作しました"
+        },
+        "ko": {
+          "sizeLabel": "Hugging Face에서 347 MB 다운로드",
+          "goodAt": "셋 중 가장 작습니다. \"~의 한 종류\" 연결을 제안하고, 대기 중인 연결에 ADVANCE 표를 보여 줍니다. 항목 초안은 직접 고쳐야 합니다",
+          "note": "대기 중인 연결에 보여 준 ADVANCE 표 42개 중 36개가 법정과 일치했고, STRIKE는 보여 주지 않습니다. 블라인드로 읽은 검토자는 연결 제안 21개 중 16개를 통과시켰을 것입니다. 2026년 12월에 학습. 2026년 12월 13일 World App 안의 iPhone에서 실행되었습니다"
+        }
+      }
+    },
+    {
+      "id": "systema-v7-qwen3-1.7b-e",
+      "name": "Systema v7 1.7B",
+      "base": "Qwen3 1.7B",
+      "sizeLabel": "980 MB download, from Hugging Face",
+      "tier": "small",
+      "goodAt": "Better than the 0.6B at every move. Shows ADVANCE and STRIKE votes on pending links, and its entry drafts are worth reading",
+      "scores": {
+        "note": "Of the votes it shows on pending links, 38 of 42 ADVANCE and 15 of 17 STRIKE matched the court. Blind readers would advance 29 of its 36 link proposals. Trained December 2026; on an iPhone in World App it loaded, then the app closed partway through a move, likely short of memory. On a phone, try it in a model app instead"
+      },
+      "file": "https://huggingface.co/saidthefox/systema-v7-qwen3-1.7b-e-GGUF",
+      "status": "site",
+      "i18n": {
+        "es": {
+          "sizeLabel": "Descarga de 980 MB, desde Hugging Face",
+          "goodAt": "Mejor que el de 0.6B en cada jugada. Muestra votos ADVANCE y STRIKE sobre enlaces pendientes, y sus borradores de entradas merecen leerse",
+          "note": "De los votos que muestra sobre enlaces pendientes, 38 de 42 ADVANCE y 15 de 17 STRIKE coincidieron con el tribunal. Lectores a ciegas aprobarían 29 de sus 36 propuestas de enlace. Entrenado en diciembre de 2026; en un iPhone dentro de World App se cargó, pero la app se cerró a mitad de una jugada, probablemente por falta de memoria. En un teléfono, pruébalo mejor en una app de modelos"
+        },
+        "pt": {
+          "sizeLabel": "Download de 980 MB, a partir do Hugging Face",
+          "goodAt": "Melhor que o de 0.6B em cada lance. Mostra votos ADVANCE e STRIKE em ligações pendentes, e seus rascunhos de entradas valem a leitura",
+          "note": "Dos votos que mostra em ligações pendentes, 38 de 42 ADVANCE e 15 de 17 STRIKE coincidiram com o tribunal. Leitores às cegas aprovariam 29 das suas 36 propostas de ligação. Treinado em dezembro de 2026; em um iPhone dentro do World App ele carregou, mas o app fechou no meio de um lance, provavelmente por falta de memória. No celular, experimente-o num app de modelos"
+        },
+        "th": {
+          "sizeLabel": "ดาวน์โหลด 980 MB จาก Hugging Face",
+          "goodAt": "ดีกว่ารุ่น 0.6B ในทุกการเดิน แสดงคะแนน ADVANCE และ STRIKE ต่อการเชื่อมโยงที่รอตัดสิน และร่างรายการของมันควรค่าแก่การอ่าน",
+          "note": "ในคะแนนที่แสดงต่อการเชื่อมโยงที่รอตัดสิน ADVANCE 38 จาก 42 และ STRIKE 15 จาก 17 ตรงกับศาล ผู้อ่านแบบไม่รู้ที่มาจะให้ผ่าน 29 จาก 36 ข้อเสนอการเชื่อมโยงของมัน ฝึกเมื่อเดือนธันวาคม 2026 บน iPhone ใน World App โหลดได้ แต่แอปปิดไปกลางการเดิน น่าจะเพราะหน่วยความจำไม่พอ บนโทรศัพท์ให้ลองใช้ผ่านแอปโมเดลแทน"
+        },
+        "ja": {
+          "sizeLabel": "Hugging Face から 980 MB をダウンロード",
+          "goodAt": "どの手でも 0.6B より上。保留中の関連付けに ADVANCE と STRIKE の票を示し、エントリーの下書きも読む価値があります",
+          "note": "保留中の関連付けに示した票のうち、ADVANCE は 42 件中 38 件、STRIKE は 17 件中 15 件が法廷と一致。ブラインドで読んだ審査者は、関連付けの提案 36 件中 29 件を通すと判断。2026 年 12 月に学習。World App 内の iPhone では読み込めたものの、手の途中でアプリが閉じました。メモリ不足とみられます。スマートフォンではモデルアプリで試してください"
+        },
+        "ko": {
+          "sizeLabel": "Hugging Face에서 980 MB 다운로드",
+          "goodAt": "모든 수에서 0.6B보다 낫습니다. 대기 중인 연결에 ADVANCE와 STRIKE 표를 보여 주며, 항목 초안도 읽어 볼 만합니다",
+          "note": "대기 중인 연결에 보여 준 표 중 ADVANCE는 42개 중 38개, STRIKE는 17개 중 15개가 법정과 일치했습니다. 블라인드로 읽은 검토자는 연결 제안 36개 중 29개를 통과시켰을 것입니다. 2026년 12월에 학습. World App 안의 iPhone에서 불러오기는 되었지만 수를 두는 도중 앱이 닫혔습니다. 메모리 부족으로 보입니다. 휴대폰에서는 모델 앱으로 실행해 보세요"
+        }
+      }
+    },
+    {
+      "id": "systema-v7-qwen3-4b",
+      "name": "Systema v7 4B",
+      "base": "Qwen3 4B",
+      "sizeLabel": "2.27 GB download, from Hugging Face",
+      "tier": "large",
+      "goodAt": "The best judge of the three, and links of all five kinds. Its likely home is a phone with 12 to 16 GB of memory, or a computer",
+      "scores": {
+        "note": "Of the votes it shows on pending links, 49 of 55 ADVANCE and 37 of 42 STRIKE matched the court. Blind readers would advance 31 of its 37 link proposals. Trained December 2026; not yet tried on a phone"
+      },
+      "file": "https://huggingface.co/saidthefox/systema-v7-qwen3-4b-GGUF",
+      "status": "site",
+      "i18n": {
+        "es": {
+          "sizeLabel": "Descarga de 2.27 GB, desde Hugging Face",
+          "goodAt": "El mejor juez de los tres, y enlaces de los cinco tipos. Su sitio probable es un teléfono con 12 a 16 GB de memoria, o un ordenador",
+          "note": "De los votos que muestra sobre enlaces pendientes, 49 de 55 ADVANCE y 37 de 42 STRIKE coincidieron con el tribunal. Lectores a ciegas aprobarían 31 de sus 37 propuestas de enlace. Entrenado en diciembre de 2026; aún no se ha probado en un teléfono"
+        },
+        "pt": {
+          "sizeLabel": "Download de 2.27 GB, a partir do Hugging Face",
+          "goodAt": "O melhor juiz dos três, e ligações dos cinco tipos. Seu lugar provável é um celular com 12 a 16 GB de memória, ou um computador",
+          "note": "Dos votos que mostra em ligações pendentes, 49 de 55 ADVANCE e 37 de 42 STRIKE coincidiram com o tribunal. Leitores às cegas aprovariam 31 das suas 37 propostas de ligação. Treinado em dezembro de 2026; ainda não foi testado em um celular"
+        },
+        "th": {
+          "sizeLabel": "ดาวน์โหลด 2.27 GB จาก Hugging Face",
+          "goodAt": "ตัดสินได้ดีที่สุดในสามรุ่น และเชื่อมโยงได้ครบทั้งห้าชนิด เหมาะกับโทรศัพท์ที่มีหน่วยความจำ 12 ถึง 16 GB หรือคอมพิวเตอร์",
+          "note": "ในคะแนนที่แสดงต่อการเชื่อมโยงที่รอตัดสิน ADVANCE 49 จาก 55 และ STRIKE 37 จาก 42 ตรงกับศาล ผู้อ่านแบบไม่รู้ที่มาจะให้ผ่าน 31 จาก 37 ข้อเสนอการเชื่อมโยงของมัน ฝึกเมื่อเดือนธันวาคม 2026 ยังไม่ได้ลองบนโทรศัพท์"
+        },
+        "ja": {
+          "sizeLabel": "Hugging Face から 2.27 GB をダウンロード",
+          "goodAt": "3 つのうち審査が最も正確で、5 種類すべての関連付けを作れます。向いているのは 12〜16 GB のメモリを持つスマートフォンか、パソコンでしょう",
+          "note": "保留中の関連付けに示した票のうち、ADVANCE は 55 件中 49 件、STRIKE は 42 件中 37 件が法廷と一致。ブラインドで読んだ審査者は、関連付けの提案 37 件中 31 件を通すと判断。2026 年 12 月に学習。まだスマートフォンでは試していません"
+        },
+        "ko": {
+          "sizeLabel": "Hugging Face에서 2.27 GB 다운로드",
+          "goodAt": "셋 중 판정이 가장 정확하고, 다섯 종류의 연결을 모두 만듭니다. 메모리 12~16 GB 휴대폰이나 컴퓨터에 맞을 것으로 보입니다",
+          "note": "대기 중인 연결에 보여 준 표 중 ADVANCE는 55개 중 49개, STRIKE는 42개 중 37개가 법정과 일치했습니다. 블라인드로 읽은 검토자는 연결 제안 37개 중 31개를 통과시켰을 것입니다. 2026년 12월에 학습. 아직 휴대폰에서 시험해 보지 않았습니다"
+        }
+      }
+    }
+  ]
+}
